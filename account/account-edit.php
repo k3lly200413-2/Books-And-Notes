@@ -70,49 +70,39 @@
         </div>
     </header>
 
-    <main>
-        <div class="container">
-            <div class="row">
-                <div class="col sub-nav">
-                    <p><a href="./home/home.php">Home</a> > Account</a></p>
-                    <h2>[ NOME DI ACCOUNT ]</h2>
-                    <p>Gestisci i tuoi dati personali e preferenze.</p>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col text-center">
-                    <img src="./img/default-profile.webp" alt="pfp">
-                    <h3>[ NOME DI ACCOUNT ]</h3>
-                    <p>[ email@account.com ]</p>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col">
-                    <a href="#Info">Informazioni Personali</a>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col">
-                    <a href="#Ordini">Ordini e Acquisti</a>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col">
-                    <a href="#Appunti">Oggetti caricati</a>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col">
-                    Notifiche
-                </div>
-            </div>
-            <div class="row">
-                <div class="col">
-                    Esci / Logut
-                </div>
+   <main>
+    <div class="container w-100">
+        <div class="row">
+            <div class="col sub-nav">
+                <p><a href="./home/home.php">Home</a> > Account</p>
+                <h2>[ NOME DI ACCOUNT ]</h2>
+                <p>Gestisci i tuoi dati personali e preferenze.</p>
             </div>
         </div>
-    </main>
+        <div class="row">
+            <div class="col text-center profile">
+                <img src="./img/default-profile.webp" alt="pfp">
+                <h3>[ NOME DI ACCOUNT ]</h3>
+                <p>[ email@account.com ]</p>
+            </div>
+        </div>
+        <div class="row menu-item">
+            <div class="col"><a href="#Notifiche">Notifiche</a></div>
+        </div>
+        <div class="row menu-item">
+            <div class="col"><a href="#Ordini">Ordini e Acquisti</a></div>
+        </div>
+        <div class="row menu-item">
+            <div class="col"><a href="#Appunti">Oggetti caricati</a></div>
+        </div>
+        <div class="row menu-item">
+            <div class="col"><a href="#Info">Informazioni Personali</a></div>
+        </div>
+        <div class="row menu-item logout">
+            <div class="col"><a href="#">Esci / Logout</a></div>
+        </div>
+    </div>
+</main>
 
     <div class="navbar">
         <div>
