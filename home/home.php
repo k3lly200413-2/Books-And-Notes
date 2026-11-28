@@ -41,29 +41,13 @@
                         </div>
                     </div>
                 </form>
-                <!-- classic nav -->
-                <nav class="navbar navbar-expand-sm computer">
-                    <!-- Links -->
-                    <ul class="navbar-nav">
-                        <li class="nav-item">
-                        <a class="nav-link" href="#">Link 1</a>
-                        </li>
-                        <li class="nav-item">
-                        <a class="nav-link" href="#">Link 2</a>
-                        </li>
-                        <li class="nav-item">
-                        <a class="nav-link" href="#">Link 3</a>
-                        </li>
-                    </ul>
-
-                </nav>
             </div>
             <!-- just images with links -->
             <a class="computer" style="padding-right: 5px;padding-top: 3px;">
                 <svg
                     width="44" 
                     height="44" 
-                    viewBox="0 0 58 58" 
+                    viewBox="0 0 512 512" 
                     fill="none" 
                     xmlns="http://www.w3.org/2000/svg">
                     <?php include 'heart.php' ?>
@@ -107,14 +91,6 @@
             </div>
         </section>
     <?php endforeach; ?>
-
-
-    <!-- 
-        TODO: Add featured Users section
-        * PFP   * Rating
-                * Notes Category    
-                * Follow button
-    -->
 
     <section style="max-width: 1200px; display: flex; margin: 0 auto; flex-direction: column;">
         <h2>Featured Users</h2>
