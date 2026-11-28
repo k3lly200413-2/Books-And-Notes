@@ -60,5 +60,5 @@
             ],
         ];
 
-        require("./home/home.php");
+        require("home/home.php");
     ?>
