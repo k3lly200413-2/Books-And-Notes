@@ -96,7 +96,7 @@
             <div class="col"><a href="#Appunti">Oggetti caricati</a></div>
         </div>
         <div class="row menu-item">
-            <div class="col"><a href="#Info">Informazioni Personali</a></div>
+            <div class="col"><a href="dati-personali.php">Informazioni Personali</a></div>
         </div>
         <div class="row menu-item logout">
             <div class="col"><a href="#">Esci / Logout</a></div>
