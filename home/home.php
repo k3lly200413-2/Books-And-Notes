@@ -63,7 +63,7 @@
                     <?php include 'cart.php' ?>
                 </svg>
             </a>
-            <a class="computer">
+            <a href="./account/account-edit.php" class="computer">
                 <img src="./img/default-profile.webp" style="max-width:48px;max-height: 50px;">
             </a>
             <!-- would like a line to seperate but not sure how to colour <hr color="red"> -->
