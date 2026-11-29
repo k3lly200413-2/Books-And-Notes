@@ -41,7 +41,7 @@
             <div class="col"><a href="#Notifiche">Notifiche</a></div>
         </div>
         <div class="row menu-item">
-            <div class="col"><a href="#Ordini">Ordini e Acquisti</a></div>
+            <div class="col"><a href="<?= BASE_URL ?>/ordini_e_acquisti/ordini_e_acquisti.php">Ordini e Acquisti</a></div>
         </div>
         <div class="row menu-item">
             <div class="col"><a href="#Appunti">Oggetti caricati</a></div>
