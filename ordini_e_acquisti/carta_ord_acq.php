@@ -10,7 +10,7 @@ $usernameVendor = htmlspecialchars($order['usernameVendor']);
                     <div class="col">
                         <div class="row mb-0 pb-0">
                             <div class="col">
-                                <p>ORIDNE EFFETTUTATO IL:</p>
+                                <p>DATA ORDINE:</p>
                             </div>
                             <div class="col">
                                 <p>TOTALE</p>
