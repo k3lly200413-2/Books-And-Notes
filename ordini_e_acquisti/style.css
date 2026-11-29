@@ -414,6 +414,14 @@ header > div > div {
         color: var(--color-2);
     }
 
+    .top-part{
+        background-color: var(--color-3);
+    }
+
+    .main-order {
+        background-color: var(--color-2);
+    }
+
 @media (max-width: 1000px) {
     .logo_not_mobile{ 
         display: none; 
