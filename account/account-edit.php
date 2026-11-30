@@ -44,7 +44,7 @@
             <div class="col"><a href="<?= BASE_URL ?>/ordini_e_acquisti/ordini_e_acquisti.php">Ordini e Acquisti</a></div>
         </div>
         <div class="row menu-item">
-            <div class="col"><a href="#Appunti">Oggetti caricati</a></div>
+            <div class="col"><a href="<?= BASE_URL ?>/account/oggetti_caricati/oggetti_caricati.php">Oggetti caricati</a></div>
         </div>
         <div class="row menu-item">
             <div class="col"><a href="dati-personali.php">Informazioni Personali</a></div>
