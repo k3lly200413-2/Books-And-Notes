@@ -54,8 +54,8 @@ $usernameVendor = htmlspecialchars($order['usernameVendor']);
                                         </p>
                                     </div>
                                     <div class="col-auto d-flex flex-column justify-content-center">
-                                        <a href="#buy" class="follow-button mb-2 text-center" aria-label="Buy">Buy</a>
-                                        <a href="#Review" class="follow-button mb-2 text-center" aria-label="Review">Add to cart</a>
+                                        <a href="#buy" class="follow-button mb-2 text-center" aria-label="Edit">EDIT</a>
+                                        <a href="#Review" class="follow-button mb-2 text-center" aria-label="Remove">REMOVE</a>
                                     </div>
                                 </div>
                             </div>
