@@ -51,148 +51,9 @@ header > div > div {
 .logo_not_mobile {
     display: block;
 }
+
 .logo_mobile {
     display: none;
-}
-
-.btn-primary {
-    background: var(--color-3);
-    border-color: var(--color-3);
-    color: var(--color-2);        /* dark text on the rose button */
-}
-
-.btn-primary:hover {
-    background: var(--color-4);
-}
-
-.card-body {
-    display: flex;
-    flex-direction: column;
-    flex-shrink: 0;
-    max-width: 160px;
-    /* padding: 5 5; */
-    /* background-color: var(--color-2); */
-}
-
-.row {
-    /* width: 100%; */
-    display: flex;
-    flex-shrink: 0;
-    justify-content: space-between;
-}
-
-
-.rating {
-    font-size: .85rem;
-    margin: 0;
-}
-
-.title {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    font-size: .95rem;
-    margin: 0;
-}
-
-.author {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    font-size: .85rem;
-    text-align: left;
-}
-
-.row-bottom {
-    display: flex;
-    align-items: center; /* aligns all items inside row */
-    /* gap: 2px; */
-    width: 100%;
-}
-
-.row-bottom > div {
-    margin-left: auto;
-    /* margin-right: 2px; */
-    flex-shrink: 0;
-    line-height: 0;
-}
-
-.new-price,
-.old-price {
-    margin: 0;             /* removes Bootstrap's default <p> margin */
-    padding: 3px;
-}
-
-.new-price {
-    flex-shrink: 0;        /* not sure if keeping elipsis or not */
-    color: var(--color-3);
-}
-
-.old-price {
-    flex: 1;               /*   shorthand for
-                                    flex-grow : 1;    ➜    The div will grow in same proportion as the window-size       
-                                    flex-shrink : 1;  ➜    The div will shrink in same proportion as the window-size 
-                                    flex-basis : 0;   ➜    The div does not have a starting value as such and will 
-                                                            take up screen as per the screen size available for
-                                                            e.g:- if 3 divs are in the wrapper then each div will take 33%. */
-    min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    text-decoration: line-through;
-    color: var(--color-4);
-}
-
-.row-bottom > div {
-    flex-shrink: 0;         /* div does not shrink */
-    margin-left: auto;
-    line-height: 0;         /* interlinea */
-}
-
-.featured-user {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 1rem;
-    /* no width: 100%, no max-width */
-}
-
-.user-wrapper {
-    flex-shrink: 0;                 /* the scroll row can't squash the card */
-    width: fit-content;
-    padding: 0.75rem;
-    background-color: var(--color-2);
-    scroll-snap-align: start;
-}
-
-.UserPFP {
-    flex: 0 0 80px;                 /* fixed 80px, never shrinks */
-}
-
-.UserPFP img {
-    min-width: 80px;
-    min-height: 80px;
-    max-width: 100px;
-    max-height: 100px;
-    object-fit: cover;
-    border-radius: 50%;
-    display: block;
-}
-
-.user-stats {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    /* no flex: 1, no min-width: 0, no overflow-wrap */
-}
-
-.user-stats p {
-    margin: 0;
-    white-space: nowrap;            /* "Notes Category:" stays on one line */
-}
-
-.user-stats button {
-    align-self: flex-start;
 }
 
 .follow-button {
@@ -225,84 +86,29 @@ header > div > div {
   transition: 50ms;
 }
 
-    /* breadcrumb: charcoal text, olive only for the hover */
-    .sub-nav a {
+/* breadcrumb: charcoal text, olive only for the hover */
+.sub-nav a {
         color: var(--color-5);
         text-decoration: underline;
-    }
-    .sub-nav a:hover {
+}
+.sub-nav a:hover {
         color: var(--color-3);
-    }
+}
 
-    /* profile block */
-    .profile img {
-        width: 100px;
-        height: 100px;
-        object-fit: cover;
-        border-radius: 50%;
-        border: 3px solid var(--color-3);
-        background: var(--color-2);
-    }
-
-    /* menu cards */
-    .menu-item .col {
-        background: var(--color-2);
-        border-left: 4px solid var(--color-3);
-        border-radius: 8px;
-        margin-bottom: 10px;
-        transition: background-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .menu-item a {
-        display: block;
-        padding: 14px 16px;          /* the whole card is clickable */
-        color: var(--color-5);
-        text-decoration: none;
-    }
-
-    .menu-item .col:hover {
-        background: var(--color-4);
-        transform: translateX(4px);
-    }
-    
-    .menu-item .col:hover a {
-        color: var(--color-2);
-    }
-
-    /* logout: outlined instead of filled, so it reads as a different action */
-    .menu-item.logout .col {
-        background: transparent;
-        border: 1px solid var(--color-4);
-        border-left: 4px solid var(--color-4);
-    }
-    .menu-item.logout .col:hover {
-        background: var(--color-4);
-    }
-
-    .btn-outline-secondary {
-        color: var(--color-5);
-        border-color: var(--color-4);
-    }
-    
-    .btn-outline-secondary:hover {
-        background: var(--color-4);
-        color: var(--color-2);
-    }
-
-    .top-part{
+.top-part{
         background-color: var(--color-3);
-    }
+}
 
-    .main-order {
+.main-order {
         background-color: var(--color-2);
-    }
+}
 
-    .description {
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
+.description {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
 
 @media (max-width: 1000px) {
     .logo_not_mobile{ 
@@ -356,10 +162,6 @@ header > div > div {
     .navbar a.active {
         background-color: #04AA6D;
         color: white;
-    }
-
-    .computer {
-        display: none;
     }
 }
 
