@@ -422,6 +422,13 @@ header > div > div {
         background-color: var(--color-2);
     }
 
+    .description {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
 @media (max-width: 1000px) {
     .logo_not_mobile{ 
         display: none; 
@@ -449,6 +456,7 @@ header > div > div {
         position: fixed;
         bottom: 0;
         width: 100%;
+        position: sticky;
     }
 
     /* Style the links inside the navigation bar */

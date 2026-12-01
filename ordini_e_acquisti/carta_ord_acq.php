@@ -10,17 +10,17 @@ $usernameVendor = htmlspecialchars($order['usernameVendor']);
                     <div class="col">
                         <div class="row mb-0 pb-0">
                             <div class="col">
-                                <p>DATA ORDINE:</p>
+                                <p>CARICATO IL:</p>
                             </div>
                             <div class="col">
-                                <p>TOTALE</p>
+                                <p>PREZZO</p>
                             </div>
                             <div class="col">
-                                <p>INVIA A </p>
+                                <p>CONDIZIONE </p>
                             </div>
-                            <div class="col">
+                            <!-- <div class="col">
                                 <p>ORDINE # <?= $orderNumber ?></p>
-                            </div>
+                            </div> -->
                         </div>
                         <div class="row">
                             <div class="col">
@@ -32,9 +32,6 @@ $usernameVendor = htmlspecialchars($order['usernameVendor']);
                             <div class="col">
                                 <p><?= $address ?></p>
                             </div>
-                            <div class="col">
-                                <p></p>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -42,20 +39,23 @@ $usernameVendor = htmlspecialchars($order['usernameVendor']);
                     <div class="col main-order">
                         <div class="row">
                             <div class="col">
-                                <img src="<?= BASE_URL ?>\img\a2b17204-7a8b-4319-88c1-497ffad67192.webp" alt="SomeImage" style="max-width: 150px; max-height: 150px">
+                                <img src="<?= BASE_URL ?>\img\a2b17204-7a8b-4319-88c1-497ffad67192.webp" alt="SomeImage" style="max-width: 180px; max-height: 180px">
                             </div>
                             <div class="col pt-3 mt-3">
                                 <?= $title ?>
                                 <div class="row">
-                                    <div class="col pt-3 mt-3">
-                                        <?= $usernameVendor ?>
+                                    <div class="col">
+                                        <!-- Description -->
+                                        <p class="description pt-3 mt-3">
+                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
+                                            Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. 
+                                            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. 
+                                            Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                                        </p>
                                     </div>
-                                    <div class="col pt-3 mt-3 text-center">
-                                        <a href="#Review">
-                                            <button type="button" class="review-button" aria-label="review">
-                                                Review
-                                            </button>
-                                        </a>
+                                    <div class="col-auto d-flex flex-column justify-content-center">
+                                        <a href="#buy" class="follow-button mb-2 text-center" aria-label="Buy">Buy</a>
+                                        <a href="#Review" class="follow-button mb-2 text-center" aria-label="Review">Add to cart</a>
                                     </div>
                                 </div>
                             </div>
