@@ -33,30 +33,12 @@ a {
     display: none;
 }
 
-.form-control {
-    background: var(--color-1);
-    border: 1px solid var(--color-4);
-    color: var(--color-5);
-}
-
 body {
     background-color: var(--color-1);
 }
 
-h3 {
-    color: var(--color-5);
-}
-
 h2 {
     color: var(--color-5);
-}
-
-label {
-    color: var(--color-5);
-    padding-bottom: 0;
-    padding-top: 0.9rem;
-    margin-bottom: 0;
-    margin-top: 0.9rem;
 }
 
 header > div > div {
@@ -73,76 +55,65 @@ header > div > div {
     display: none;
 }
 
-.btn-primary {
-    background: var(--color-3);
-    border-color: var(--color-3);
-    color: var(--color-2);        /* dark text on the rose button */
-}
-
-.btn-primary:hover {
-    background: var(--color-4);
-}
-
 .row {
     /* width: 100%; */
     display: flex;
     flex-shrink: 0;
     justify-content: space-between;
 }
-
-    /* breadcrumb: charcoal text, olive only for the hover */
-    .sub-nav a {
+/* breadcrumb: charcoal text, olive only for the hover */
+.sub-nav a {
         color: var(--color-5);
         text-decoration: underline;
-    }
-    .sub-nav a:hover {
+}
+.sub-nav a:hover {
         color: var(--color-3);
-    }
+}
 
-    /* profile block */
-    .profile img {
+/* profile block */
+.profile img {
         width: 100px;
         height: 100px;
         object-fit: cover;
         border-radius: 50%;
         border: 3px solid var(--color-3);
         background: var(--color-2);
-    }
+}
 
-    /* menu cards */
-    .menu-item .col {
+/* menu cards */
+.menu-item .col {
         background: var(--color-2);
         border-left: 4px solid var(--color-3);
         border-radius: 8px;
         margin-bottom: 10px;
         transition: background-color 0.2s ease, transform 0.2s ease;
-    }
+}
 
-    .menu-item a {
+.menu-item a {
         display: block;
         padding: 14px 16px;          /* the whole card is clickable */
         color: var(--color-5);
         text-decoration: none;
-    }
+}
 
-    .menu-item .col:hover {
+.menu-item .col:hover {
         background: var(--color-4);
         transform: translateX(4px);
-    }
+}
     
-    .menu-item .col:hover a {
+.menu-item .col:hover a {
         color: var(--color-2);
-    }
+}
 
-    /* logout: outlined instead of filled, so it reads as a different action */
-    .menu-item.logout .col {
+/* logout: outlined instead of filled, so it reads as a different action */
+.menu-item.logout .col {
         background: transparent;
         border: 1px solid var(--color-4);
         border-left: 4px solid var(--color-4);
-    }
-    .menu-item.logout .col:hover {
+}
+.menu-item.logout .col:hover {
         background: var(--color-4);
-    }
+}
 
 @media (max-width: 1000px) {
     .logo_not_mobile{ 
@@ -198,9 +169,9 @@ header > div > div {
         color: white;
     }
 
-    .computer {
+    /* .computer {
         display: none;
-    }
+    } */
 }
 
 footer {

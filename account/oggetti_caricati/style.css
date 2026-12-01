@@ -1,0 +1,116 @@
+:root {
+  --color-1: #BCAC9B;  /* Khaki Beige: page background */
+  --color-2: #DDC9B4;  /* Pale Oak: header, cards, footer */
+  --color-3: #7A6C5D;  /* Olive Wood: accent (links, buttons, new price, heart) */
+  --color-4: #2A3D45;  /* Charcoal Blue: old price, input border, button hover */
+  --color-5: #2A3D45;  /* Charcoal Blue: main text */
+}
+
+header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    padding-top: 10px;
+    background-color: var(--color-2);
+    z-index: 40;
+}
+
+.header_wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+    gap: 16px;
+}
+
+a {
+    color: var(--color-3);
+}
+
+.navbar {
+    display: none;
+}
+
+body {
+    background-color: var(--color-1);
+}
+
+h2 {
+    color: var(--color-5);
+}
+
+header > div > div {
+    flex: 1;           /* take the leftover space */
+    /* max-width: 600px;  stop growing at this width */
+    min-width: 0;      /* allow shrinking on small screens */
+    /* margin-top: 20px;*/ /*not sure if I want it yet, put it just in case, yet to add it to the rest of the elements*/
+}
+
+.logo_not_mobile {
+    display: block;
+}
+
+.logo_mobile {
+    display: none;
+}
+
+@media (max-width: 1000px) {
+    .logo_not_mobile{ 
+        display: none; 
+    }
+    
+    .logo_mobile { 
+        display: block; 
+    }
+    
+    header {
+        position: static;
+        top: 0;
+        width: 100%;
+        padding-top: 10px;
+        background-color: var(--color-2);
+    }
+
+    /* Place the navbar at the bottom of the page, and make it stick */
+    .navbar {
+        z-index: 50;
+        display: flex;
+        justify-content: space-between;
+        background-color: #333;
+        overflow: hidden;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        position: sticky;
+    }
+
+    /* Style the links inside the navigation bar */
+    .navbar a {
+        border-radius: 25px;
+        float: left;
+        display: block;
+        color: #f2f2f2;
+        text-align: center;
+        padding: 14px 16px;
+        text-decoration: none;
+        font-size: 17px;
+    }
+
+    /* Change the color of links on hover */
+    .navbar a:hover {
+        background-color: #ddd;
+        color: black;
+    }
+
+    /* Add a color to the active/current link */
+    .navbar a.active {
+        background-color: #04AA6D;
+        color: white;
+    }
+}
+
+footer {
+    background-color: var(--color-2);
+}

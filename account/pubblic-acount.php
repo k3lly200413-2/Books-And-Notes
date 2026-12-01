@@ -25,7 +25,7 @@ require_once ROOT . '/data.php';?>
 
         <main>
             <div class="container">
-                <p><a href="<?= BASE_URL ?>\index.php">Home</a> > <a href="<?= BASE_URL ?>\account\account-edit.php">Account</a> > Ordini e Acquisti</p>
+                <p><a href="<?= BASE_URL ?>\index.php">Home</a> > <a href="<?= BASE_URL ?>\account\account.php">Account</a> > Ordini e Acquisti</p>
                 <div class="row">
                     <div class="col">
                         <img src="<?= BASE_URL ?>\img\default-profile.webp" alt="user pfp">
