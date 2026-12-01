@@ -171,6 +171,7 @@ header > div > div {
         position: fixed;
         bottom: 0;
         width: 100%;
+        position: sticky;
     }
 
     /* Style the links inside the navigation bar */
