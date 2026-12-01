@@ -25,7 +25,7 @@ require_once ROOT . '/data.php';?>
 
         <main>
             <div class="container">
-                <p><a href="<?= BASE_URL ?>\index.php">Home</a> > <a href="<?= BASE_URL ?>\account\account.php">Account</a> > Ordini e Acquisti</p>
+                <p><a href="<?= BASE_URL ?>\index.php">Home</a> > <a href="<?= BASE_URL ?>\account\account.php">Account</a> > Oggetti Caricati</p>
                 <div class="row">
                     <div class="col">
                         <img src="<?= BASE_URL ?>\img\default-profile.webp" alt="user pfp">
@@ -37,7 +37,7 @@ require_once ROOT . '/data.php';?>
                     </div>
                 </div>
                 <?php foreach ($orderDetails as $order): ?>
-                    <?php include 'carta_ord_acq.php'; ?>
+                    <?php include 'carta_ogg_car.php'; ?>
                 <?php endforeach; ?>
             </div>
         </main>
