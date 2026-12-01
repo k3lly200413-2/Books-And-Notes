@@ -29,38 +29,16 @@ a {
     color: var(--color-3);
 }
 
-.computer {
-    display: block;
-}
-
 .navbar {
     display: none;
-}
-
-.form-control {
-    background: var(--color-1);
-    border: 1px solid var(--color-4);
-    color: var(--color-5);
 }
 
 body {
     background-color: var(--color-1);
 }
 
-h3 {
-    color: var(--color-5);
-}
-
 h2 {
     color: var(--color-5);
-}
-
-label {
-    color: var(--color-5);
-    padding-bottom: 0;
-    padding-top: 0.9rem;
-    margin-bottom: 0;
-    margin-top: 0.9rem;
 }
 
 header > div > div {
@@ -75,109 +53,6 @@ header > div > div {
 }
 .logo_mobile {
     display: none;
-}
-/*# is just id selector*/
-#carouselExampleSlidesOnly,
-#carouselExampleSlidesOnly .carousel-inner,
-#carouselExampleSlidesOnly .carousel-item {
-    height: 25vh;
-}
-
-#carouselExampleSlidesOnly .carousel-item img{
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center; /* which part stays visible */
-}
-
-.scroll {
-    display: flex;
-    gap: 16px;
-    overflow-x: auto;
-    padding: 8px 0 12px;        /* top padding stops the hover lift from being clipped */
-    scroll-snap-type: x proximity;
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;  /* Firefox */
-}
-    
-/*chrome*/
-.scroll::-webkit-scrollbar{
-    display: none;
-}
-
-
-
-.scroll > .card-wrapper {
-    flex-shrink: 0;
-    scroll-snap-align: start;
-}
-
-.card-wrapper {
-    display: flex;
-    flex-direction: column;
-    background-color: var(--color-2);
-    max-width: fit-content;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.card-wrapper:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
-}
-
-.card-cover {
-    position: relative;
-    display: flex;
-    max-width: 160px;
-    aspect-ratio: 5 / 6;        /* simple proportions used in original site */
-    overflow: hidden;           /* whatever goes over the border gets cut off */
-    border-radius: 15px;        /* moved here from the img so the crop is rounded too */
-    background: var(--color-2);
-}
-
-.card-cover img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;         /* fill the box and crop whatever doesn't fit */
-    object-position: center;   /* which part stays visible */
-    display: block;
-    background: var(--color-2);
-}
-
-.wish {
-    z-index: 30;
-    position: absolute;
-    top: .30rem;
-    right: .30rem;
-    border-radius: 50%;
-    border: none;
-    color: black;
-    display: flex;              /* centers the svg inside */
-    align-items: center;
-    justify-content: center;
-    width: 24px;                /* equal width and height makes the circle */
-    height: 24px;
-    padding: 0;                 /* removes the default button padding */
-    line-height: 0;             /* removes the baseline gap */
-}
-
-.wish svg {
-    display: block;
-}
-
-.wish:hover,
-.wish:active,
-.wish:focus {
-    background: var(--color-3);   /* same color in every state */
-    outline: none;
-    box-shadow: none;
-}
-
-.cart {
-    width: 35;
-    height: 35;
-    background: none;
-    border: none;
 }
 
 .btn-primary {
