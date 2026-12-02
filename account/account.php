@@ -26,7 +26,7 @@
         <div class="row">
             <div class="col sub-nav">
                 <p><a href="<?= BASE_URL ?>\index.php">Home</a> > Account</p>
-                <h2>[ NOME DI ACCOUNT ]</h2>
+                <h2>[ Gestisci Account ]</h2>
                 <p>Gestisci i tuoi dati personali e preferenze.</p>
             </div>
         </div>
@@ -56,6 +56,10 @@
 </main>
 
 <?php require ROOT.'/home/navbar.php' ?>
+
+    <!-- Footer -->
+    <?php require ROOT.'/home/footer.php' ?>
+    <!-- Footer -->
 
 </body>
 </html>

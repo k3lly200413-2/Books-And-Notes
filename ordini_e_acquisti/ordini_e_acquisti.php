@@ -43,6 +43,9 @@ require_once ROOT . '/data.php';
         </main>
 
         <?php require ROOT.'/home/navbar.php' ?>
+        <!-- Footer -->
+        <?php require ROOT.'/home/footer.php' ?>
+        <!-- Footer -->
 
     </body>
 </html>

@@ -163,6 +163,10 @@ header > div > div {
         background-color: #04AA6D;
         color: white;
     }
+        
+    .computer {
+        display: none;
+    }
 }
 
 footer {
