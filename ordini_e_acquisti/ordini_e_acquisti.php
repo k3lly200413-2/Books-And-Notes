@@ -1,6 +1,7 @@
 <?php 
 require_once $_SERVER['DOCUMENT_ROOT'] . '/config.php'; 
 require_once ROOT . '/data.php';
+$showDetails = true;
 ?>
 <!DOCTYPE html>
 <html lang="en">

@@ -52,9 +52,16 @@ $usernameVendor = htmlspecialchars($order['usernameVendor']);
                                     </div>
                                     <div class="col pt-3 mt-3 text-center">
                                         <a href="#Review">
-                                            <button type="button" class="follow-button" aria-label="Details">
-                                                DETAILS
-                                            </button>
+                                            <?php if (!empty($showDetails)): ?>
+                                                <button type="button" class="follow-button" aria-label="Details">
+                                                    DETAILS
+                                                </button>
+                                            <?php endif; ?>
+                                            <?php if (!empty($showRemove)): ?>
+                                                <button type="button" class="follow-button" aria-label="Remove">
+                                                    REMOVE
+                                                </button>
+                                            <?php endif ?>
                                         </a>
                                     </div>
                                 </div>
