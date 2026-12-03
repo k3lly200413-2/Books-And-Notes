@@ -32,8 +32,8 @@ $showRemove = true;
                     <div class="col sub-nav">
                         <!-- Ci sarà di sicuro un modo per usare quei folder tree al posto di farlo manualmente ma per ora va bene così -->
                         <p><a href="<?= BASE_URL ?>\index.php">Home</a> > Carrello </p>
-                        <h2>[ NOME DI ACCOUNT ]</h2>
-                        <p>Gestisci i tuoi Ordini e Acquisti.</p>
+                        <h2>Carrello</h2>
+                        <p>Gestisci il tuo carrello.</p>
                     </div>
                 </div>
                 <?php foreach ($orderDetails as $order): ?>

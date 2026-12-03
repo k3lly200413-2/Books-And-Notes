@@ -34,7 +34,7 @@
                     <?php icon('heart') ?>
                 </svg>
             </a>
-            <a class="computer" style="padding-top: 3px;">
+            <a href="<?= BASE_URL ?>/cart/cart-section.php" class="computer" style="padding-top: 3px;">
                 <svg 
                     width="38" 
                     height="38" 

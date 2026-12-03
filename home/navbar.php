@@ -8,7 +8,7 @@
             </a>
         </div>
         <div>
-            <a href="#news">
+            <a href="<?= BASE_URL ?>/cart/cart-section.php">
                 <svg width="38" height="38" viewBox="0 0 58 58">
                     <?php icon('cart'); ?>
                 </svg>
