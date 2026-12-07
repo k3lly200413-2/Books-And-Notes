@@ -1,4 +1,4 @@
-<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/config.php'; ?>
+<?php require_once dirname(__DIR__) . '/bootstrap.php';?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,7 +41,7 @@
             <div class="col"><a href="#Notifiche">Notifiche</a></div>
         </div>
         <div class="row menu-item">
-            <div class="col"><a href="<?= BASE_URL ?>/ordini_e_acquisti/ordini_e_acquisti.php">Ordini e Acquisti</a></div>
+            <div class="col"><a href="<?= BASE_URL ?>/account/ordini_acquisti/ordini_e_acquisti.php">Ordini e Acquisti</a></div>
         </div>
         <div class="row menu-item">
             <div class="col"><a href="<?= BASE_URL ?>/account/oggetti_caricati/oggetti_caricati.php">Oggetti caricati</a></div>

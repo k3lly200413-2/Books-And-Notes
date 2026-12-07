@@ -1,4 +1,6 @@
     <?php
+        //per ora carica config e data per tutto il database attraverso bootstrap (la pagina iniziale deve sempre essere questa, si deve inserire in tutte le pagine che possono essere aperte non passando da index, lo faccio passare da bootstrap perché così è già pronto per quando verrà inserito il db)
+        require_once __DIR__ . '/bootstrap.php';  
         // require_once("bootstrap.php");
 
         // Keeping to remember how it works
@@ -60,5 +62,5 @@
             ],
         ];
 
-        require("home/home.php");
+        require __DIR__ . '/home/home.php';
     ?>
