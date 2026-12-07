@@ -1,4 +1,3 @@
-<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/config.php'; ?>
     <div class="navbar">
         <div>
             <a href="<?= BASE_URL ?>\index.php">

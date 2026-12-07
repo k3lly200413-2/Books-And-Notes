@@ -1,4 +1,3 @@
-<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/config.php'; ?>
     <header>
         <!-- used to allow for header to have full background and still have content be restricted to a certain area -->
         <div class="header_wrapper">
