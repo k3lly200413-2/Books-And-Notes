@@ -20,10 +20,10 @@
 <body>
     <!-- sticky top allows for div to be dragged down over other containers -->
     <?php require ROOT.'/home/header.php' ?>
-
     <main>
         <div class="w-100">
             <div>
+                <p><a href="<?= BASE_URL ?>\index.php">Home</a> > <a href="<?= BASE_URL ?>\index.php">Account</a> > Dati Personali</p>
                 <h2>Dati Personali</h2>
             </div>
             <div>
