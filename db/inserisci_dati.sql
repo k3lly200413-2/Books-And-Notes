@@ -11,7 +11,7 @@ INSERT INTO `categoria` (`nomecategoria`) VALUES ('Shmut');
 SET @categoria_id = LAST_INSERT_ID();
 
 INSERT INTO `oggetto`
-  (`tipo`, `titolo`, `autore`, `descrizione`, `immagine`, `prezzo`, `data`, `venditore`)
+  (`tipo`, `titolo`, `autore`, `descrizione`, `immagine`, `prezzo`, `dataInserimento`, `venditore`)
 VALUES
   ('libro', 'Onyx Storm', 'Rebecca Yarros',
    'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
