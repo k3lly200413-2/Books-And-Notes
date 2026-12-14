@@ -186,6 +186,14 @@ header > div > div {
     background: var(--color-4);
 }
 
+.home-section {
+    max-width: 1200px;
+    display: flex;
+    margin: 0 auto;
+    flex-direction: column;
+    padding: 20px;
+}
+
 .card-body {
     display: flex;
     flex-direction: column;
