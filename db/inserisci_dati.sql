@@ -4,7 +4,7 @@ INSERT INTO `utente`
   (`username`, `email`, `password`, `nome`, `cognome`, `immagine`, `attivo`, `universita`, `facolta`, `anno`)
 VALUES
   ('SomeUsername', 'generic@email.com', 'GenericPassword123!', 'Gino', 'Pagino',
-   'gino_pagino.png', 0, 'Università di Bologna', 'Scienze e Ingegneria Informatica', 3);
+   'img/gino_pagino.png', 1, 'Università di Bologna', 'Scienze e Ingegneria Informatica', 3);
 SET @utente_id = LAST_INSERT_ID();
 
 INSERT INTO `categoria` (`nomecategoria`) VALUES ('Shmut');
