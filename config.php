@@ -39,8 +39,13 @@ if ($projectRoot !== false && $documentRoot !== false) {
 }
 
 define('BASE_URL', rtrim($baseUrl, '/'));
+define('DB_HOST', 'localhost');
+define('DB_USER', 'root');
+define('DB_PASSWORD', 'S3RveL!wow?=');  //metti la tua password
+define('DB_NAME', 'books_and_notes');
+define('DB_PORT', 3306);
 
 // Helper per includere le icone
-function icon($name) {
-    include ROOT . "/home/$name.php";
+function icon($name, $section) {
+    include ROOT . "/$section/components/$name.php";
 }
