@@ -10,7 +10,7 @@
 
     <?php foreach($sections as $title => $books): ?>
         <section class = "home-section">
-            <h2><?php $title ?></h2>
+            <h2><?php echo htmlspecialchars($title) ?></h2>
             <div class="scroll">
                 <?php foreach ($books as $book): ?>
                     <?php require ROOT . '/home/components/card.php'; ?>
