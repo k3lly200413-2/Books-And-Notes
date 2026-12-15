@@ -12,11 +12,18 @@ class DatabaseHelper{
          COALESCE((SELECT AVG(r.voto) FROM recensione r WHERE r.oggetto = o.idoggetto), 0) AS rating";
 
 
-     public function __construct($servername, $username, $password, $dbname, $port){
-        $this->db = new mysqli($servername, $username, $password, $dbname, $port);
-        if ($this->db->connect_error) {
-            die("Connection failed: " . $this->db->connect_error);
-        }        
+    public function __construct($servername, $username, $password, $dbname, $port) {
+        mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+
+        try {
+            // connessione al server SENZA scegliere il database
+            $this->db = new mysqli($servername, $username, $password, '', $port);
+            $this->db->set_charset('utf8mb4');
+
+            $this->ensureDatabase($dbname);
+        } catch (mysqli_sql_exception $e) {
+            die("Errore database: " . $e->getMessage()); // togliere getMessage() a fine progetto
+        }
     }
 
 /* __contruct alternativa MYSQLI_REPORT_ERROR segnala gli errori e REPORT_STRICT li 
@@ -43,7 +50,31 @@ public function __construct($servername, $username, $password, $dbname, $port) {
 //private functions
 
 
+private function ensureDatabase($dbname) {
+        $safeName = str_replace('`', '``', $dbname);
+        $this->db->query("CREATE DATABASE IF NOT EXISTS `$safeName` DEFAULT CHARACTER SET utf8mb4");
+        $this->db->select_db($dbname);
 
+        // se la tabella principale manca, esegue schema e dati di prova
+        $res = $this->db->query("SHOW TABLES LIKE 'utente'");
+        if ($res->num_rows === 0) {
+            $this->runSqlFile(__DIR__ . '/creazione_db.sql');
+            $this->runSqlFile(__DIR__ . '/inserisci_dati.sql');
+        }
+    }
+
+private function runSqlFile($path) {
+    $sql = file_get_contents($path);
+    if ($sql === false) {
+        throw new RuntimeException("Impossibile leggere $path");
+    }
+    $this->db->multi_query($sql);
+    do {
+        if ($result = $this->db->store_result()) {
+            $result->free();
+        }
+    } while ($this->db->more_results() && $this->db->next_result());
+}
 
 
 //public functions

@@ -30,7 +30,7 @@
                     viewBox="0 0 512 512" 
                     fill="none" 
                     xmlns="http://www.w3.org/2000/svg">
-                    <?php icon('heart') ?>
+                    <?php icon('heart', 'home') ?>
                 </svg>
             </a>
             <a href="<?= BASE_URL ?>/cart/cart-section.php" class="computer" style="padding-top: 3px;">
@@ -40,7 +40,7 @@
                     viewBox="0 0 58 58" 
                     fill="none" 
                     xmlns="http://www.w3.org/2000/svg">
-                    <?php icon('cart') ?>
+                    <?php icon('cart', 'home') ?>
                 </svg>
             </a>
             <a class="computer" href="<?= BASE_URL ?>/account/account.php">
