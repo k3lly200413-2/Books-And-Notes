@@ -45,9 +45,9 @@ $showDetails = true;
             </div>
         </main>
 
-        <?php require ROOT.'/home/navbar.php' ?>
+        <?php require ROOT.'/template/navbar.php' ?>
         <!-- Footer -->
-        <?php require ROOT.'/home/footer.php' ?>
+        <?php require ROOT.'/template/footer.php' ?>
         <!-- Footer -->
 
     </body>

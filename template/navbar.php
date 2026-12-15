@@ -1,4 +1,4 @@
-   <div class="navbar d-flex d-md-none">
+   <div class="navbar">
         <div>
             <a href="<?= BASE_URL ?>/index.php">
                 <svg width="20" height="20" viewBox="0 0 512 512">
