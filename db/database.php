@@ -26,25 +26,6 @@ class DatabaseHelper{
         }
     }
 
-/* __contruct alternativa MYSQLI_REPORT_ERROR segnala gli errori e REPORT_STRICT li 
-   rende eccezioni sql, crea la connessione e gestisce possibili errori
-   il getMessage() mostra il messaggio d'errore direttamente, quindi è da togliere 
-   quando si finisce 
-
-public function __construct($servername, $username, $password, $dbname, $port) {
-    mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-
-    try {
-        $this->db = new mysqli($servername, $username, $password, $dbname, $port);
-
-        $this->db->set_charset('utf8mb4');
-
-    } catch (mysqli_sql_exception $e) {
-        die("Errore di connessione al database: " . $e->getMessage());
-    }
-}
-    */
-
 
 
 //private functions

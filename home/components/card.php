@@ -1,7 +1,7 @@
 <?php
 $title    = htmlspecialchars($book['title']);
 $author   = htmlspecialchars($book['author']);
-$image    = htmlspecialchars($book['image']);
+$image    = htmlspecialchars(BASE_URL . '/' . $book['image']);
 $rating   = number_format($book['rating'], 1);
 $price    = '€' . number_format($book['price'], 2);
 ?>
