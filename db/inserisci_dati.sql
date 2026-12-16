@@ -3,7 +3,7 @@ USE `books_and_notes`;
 INSERT INTO `utente`
   (`username`, `email`, `password`, `nome`, `cognome`, `immagine`, `attivo`, `universita`, `facolta`, `anno`)
 VALUES
-  ('SomeUsername', 'generic@email.com', 'GenericPassword123!', 'Gino', 'Pagino',
+  ('SomeUsername', 'generic@email.com', '$2y$12$KRTGulS3XC3w6fNltABhLe0dLdtq5ItFurkYu4puAdRj0cmZW0weO', 'Gino', 'Pagino',
    'img/gino_pagino.png', 1, 'Università di Bologna', 'Scienze e Ingegneria Informatica', 3);
 SET @utente_id = LAST_INSERT_ID();
 
