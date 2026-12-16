@@ -157,6 +157,72 @@ public function getFeaturedUsers($limit = 3) {
     return $users;
 }
 
+public function checkLogin($email, $password){
+    $sql = "SELECT * FROM utente WHERE attivo = 1 AND email = ? LIMIT 1";
+     
+    $stmt = $this->db->prepare($sql);
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+    $user = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+
+    if ($user === null || !password_verify($password, $user['password'])){
+        return null;
+    }
+    
+    unset($user['password']);
+    return $user;
+}
+
+
+public function usernameExists($username){
+    $stmt = $this->db->prepare("SELECT 1 FROM utente WHERE username = ? LIMIT 1");
+    $stmt->bind_param("s", $username);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    if ($result){
+        $exists = $result->num_rows > 0;
+    } else {
+        $exists = false;
+        };
+    $stmt->close();
+    return $exists;
+}
+
+public function emailExists($email){
+    $stmt = $this->db->prepare("SELECT 1 FROM utente WHERE email = ? LIMIT 1");
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    if ($result){
+        $exists = $result->num_rows > 0;
+    } else {
+        $exists = false;
+    };
+    $stmt->close();
+    return $exists;
+}
+
+public function registerUser($username, $email, $password, $nome, $cognome){
+    $hash = password_hash($password, PASSWORD_DEFAULT);
+    $sql = "INSERT INTO utente (username, email, password, nome, cognome)
+            VALUES (?, ?, ?, ?, ?)";
+    $stmt = $this->db->prepare($sql);
+    $stmt->bind_param("sssss", $username, $email, $hash, $nome, $cognome);
+    try {
+        $stmt->execute();
+        $id = $stmt->insert_id;
+        $stmt->close();
+        return $id;
+    } catch (mysqli_sql_exception $e) {
+        if ($e->getCode() == 1062) {    //1062 = valore duplicato su un UNIQUE
+            return false;
+        }
+        throw $e;
+
+}
+
+}
 }
 
 
