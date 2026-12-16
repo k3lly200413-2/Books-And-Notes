@@ -50,7 +50,7 @@
             <div class="col"><a href="dati-personali.php">Informazioni Personali</a></div>
         </div>
         <div class="row menu-item logout">
-            <div class="col"><a href="#">Esci / Logout</a></div>
+            <div class="col"><a href="<?= BASE_URL ?>/logout.php"> Esci / Logout</a></div>
         </div>
     </div>
 </main>
