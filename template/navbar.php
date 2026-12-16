@@ -14,7 +14,7 @@
             </a>
         </div>
         <div>
-            <a href="<?= BASE_URL ?>/account/account.php" class="active">
+            <a href="<?= $accountUrl ?>" class="active">
                 <img src="<?= BASE_URL ?>/img/default-profile.webp" style="max-width:40; max-height: 40px;">
             </a>
         </div>

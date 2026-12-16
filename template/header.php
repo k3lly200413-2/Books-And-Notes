@@ -43,8 +43,8 @@
                     <?php icon('cart', 'home') ?>
                 </svg>
             </a>
-            <a class="computer" href="<?= BASE_URL ?>/account/account.php">
-                <img src="<?= BASE_URL ?>/img/default-profile.webp" style="max-width:48px;max-height: 50px;">
+            <a class="computer" href="<?= $accountUrl ?>">
+            <img src="<?= BASE_URL ?>/img/default-profile.webp" style="max-width:48px;max-height: 50px;">
             </a>
             <!-- would like a line to seperate but not sure how to colour <hr color="red"> -->
         </div>
