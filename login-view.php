@@ -1,4 +1,4 @@
-<div>
+<div class="home-section">
 <h2> Accedi </h2>
 <?php if ($error !== ''): ?>
         <div>
@@ -7,14 +7,14 @@
     <?php endif; ?>
 
     <form>
-        <div class="form-group">
-            <label for="email">Email</label>
+        <div>
+            <h5><label for="email">Email</label></h5>
             <input type="email" class="form-control" id="email" name="email"
                    value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>"
                    autocomplete="email" required autofocus>
         </div>
         <div class="form-group">
-            <label for="password">Password</label>
+            <h5><label for="password">Password</label></h5>
             <input type="password" class="form-control" id="password" name="password"
                    autocomplete="current-password" required>
         </div>
