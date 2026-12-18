@@ -13,6 +13,7 @@ class DatabaseHelper{
 
 
     public function __construct($servername, $username, $password, $dbname, $port) {
+        // usato per generare errori quando mysqli da errori
         mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
         try {
@@ -26,203 +27,198 @@ class DatabaseHelper{
         }
     }
 
+    private function ensureDatabase($dbname) {
+            $safeName = str_replace('`', '``', $dbname);
+            $this->db->query("CREATE DATABASE IF NOT EXISTS `$safeName` DEFAULT CHARACTER SET utf8mb4");
+            $this->db->select_db($dbname);
 
-
-//private functions
-
-
-private function ensureDatabase($dbname) {
-        $safeName = str_replace('`', '``', $dbname);
-        $this->db->query("CREATE DATABASE IF NOT EXISTS `$safeName` DEFAULT CHARACTER SET utf8mb4");
-        $this->db->select_db($dbname);
-
-        // se la tabella principale manca, esegue schema e dati di prova
-        $res = $this->db->query("SHOW TABLES LIKE 'utente'");
-        if ($res->num_rows === 0) {
-            $this->runSqlFile(__DIR__ . '/creazione_db.sql');
-            $this->runSqlFile(__DIR__ . '/inserisci_dati.sql');
+            // se la tabella principale manca, esegue schema e dati di prova
+            $res = $this->db->query("SHOW TABLES LIKE 'utente'");
+            if ($res->num_rows === 0) {
+                $this->runSqlFile(__DIR__ . '/creazione_db.sql');
+                $this->runSqlFile(__DIR__ . '/inserisci_dati.sql');
+            }
         }
-    }
 
-private function runSqlFile($path) {
-    $sql = file_get_contents($path);
-    if ($sql === false) {
-        throw new RuntimeException("Impossibile leggere $path");
-    }
-    $this->db->multi_query($sql);
-    do {
-        if ($result = $this->db->store_result()) {
-            $result->free();
+    private function runSqlFile($path) {
+        $sql = file_get_contents($path);
+        if ($sql === false) {
+            throw new RuntimeException("Impossibile leggere $path");
         }
-    } while ($this->db->more_results() && $this->db->next_result());
-}
-
-
-//public functions
-
-public function getLatestItems($limit = 10) {
-    $sql = "SELECT " . SELF::ITEM_COLUMNS . " 
-    FROM oggetto o 
-    WHERE o.disponibile = 1
-    ORDER BY o.dataInserimento DESC
-    LIMIT ?";
-
-    $stmt = $this->db->prepare($sql);
-    $limit = max(1, $limit);
-    $stmt->bind_param("i", $limit);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    $items = $result->fetch_all(MYSQLI_ASSOC);
-
-    return $items;
-}
-
-//questi sono i bestseller, come top rated sono più facili da gestire
-public function getTopRatedItems($limit = 10) {
-    $sql = "SELECT " . SELF::ITEM_COLUMNS . " 
-    FROM oggetto o 
-    WHERE o.disponibile = 1
-    ORDER BY rating DESC
-    LIMIT ?";
-
-    $stmt = $this->db->prepare($sql);
-    $limit = max(1, $limit);
-    $stmt->bind_param("i", $limit);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    $items = $result->fetch_all(MYSQLI_ASSOC);
-
-    return $items;
-}
-
-public function getCarouselImages($limit = 5) {
-    $sql = "SELECT o.immagine AS image 
-    FROM oggetto o 
-    WHERE o.disponibile = 1
-    ORDER BY o.dataInserimento DESC
-    LIMIT ?";
-
-    $stmt = $this->db->prepare($sql);
-    $limit = max(1, $limit);
-    $stmt->bind_param("i", $limit);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    $rows = $result->fetch_all(MYSQLI_ASSOC);
-
-    return array_column($rows, 'image');   //array_column fa si che arrivino direttamente le immagini fuori da un array      
-    
-}
-
-//copiata da chatgpt, non è stata controllata
-public function getFeaturedUsers($limit = 3) {
-    $sql = "SELECT
-                u.idutente AS id,
-                u.username AS username,
-                COALESCE(u.immagine, '') AS image,
-
-                COALESCE((
-                    SELECT AVG(r.voto)
-                    FROM oggetto o
-                    JOIN recensione r ON r.oggetto = o.idoggetto
-                    WHERE o.venditore = u.idutente
-                ), 0) AS rating,
-
-                COALESCE((
-                    SELECT GROUP_CONCAT(
-                        DISTINCT c.nomecategoria
-                        SEPARATOR ', '
-                    )
-                    FROM oggetto o
-                    JOIN oggetto_ha_categoria ohc
-                        ON ohc.oggetto = o.idoggetto
-                    JOIN categoria c
-                        ON c.idcategoria = ohc.categoria
-                    WHERE o.venditore = u.idutente
-                ), '') AS category
-
-            FROM utente u
-            WHERE u.attivo = 1
-            ORDER BY rating DESC
-            LIMIT ?";
-
-    $stmt = $this->db->prepare($sql);
-    $stmt->bind_param("i", $limit);
-    $stmt->execute();
-
-    $result = $stmt->get_result();
-    $users = $result->fetch_all(MYSQLI_ASSOC);
-
-    $stmt->close();
-
-    return $users;
-}
-
-public function checkLogin($email, $password){
-    $sql = "SELECT * FROM utente WHERE attivo = 1 AND email = ? LIMIT 1";
-     
-    $stmt = $this->db->prepare($sql);
-    $stmt->bind_param("s", $email);
-    $stmt->execute();
-    $user = $stmt->get_result()->fetch_assoc();
-    $stmt->close();
-
-    if ($user === null || !password_verify($password, $user['password'])){
-        return null;
+        $this->db->multi_query($sql);
+        do {
+            if ($result = $this->db->store_result()) {
+                $result->free();
+            }
+        } while ($this->db->more_results() && $this->db->next_result());
     }
-    
-    unset($user['password']);
-    return $user;
-}
 
 
-public function usernameExists($username){
-    $stmt = $this->db->prepare("SELECT 1 FROM utente WHERE username = ? LIMIT 1");
-    $stmt->bind_param("s", $username);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    if ($result){
-        $exists = $result->num_rows > 0;
-    } else {
-        $exists = false;
-        };
-    $stmt->close();
-    return $exists;
-}
+    //public functions
 
-public function emailExists($email){
-    $stmt = $this->db->prepare("SELECT 1 FROM utente WHERE email = ? LIMIT 1");
-    $stmt->bind_param("s", $email);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    if ($result){
-        $exists = $result->num_rows > 0;
-    } else {
-        $exists = false;
-    };
-    $stmt->close();
-    return $exists;
-}
+    public function getLatestItems($limit = 10) {
+        $sql = "SELECT " . SELF::ITEM_COLUMNS . " 
+        FROM oggetto o 
+        WHERE o.disponibile = 1
+        ORDER BY o.dataInserimento DESC
+        LIMIT ?";
 
-public function registerUser($username, $email, $password, $nome, $cognome){
-    $hash = password_hash($password, PASSWORD_DEFAULT);
-    $sql = "INSERT INTO utente (username, email, password, nome, cognome)
-            VALUES (?, ?, ?, ?, ?)";
-    $stmt = $this->db->prepare($sql);
-    $stmt->bind_param("sssss", $username, $email, $hash, $nome, $cognome);
-    try {
+        $stmt = $this->db->prepare($sql);
+        $limit = max(1, $limit);
+        $stmt->bind_param("i", $limit);
         $stmt->execute();
-        $id = $stmt->insert_id;
+        $result = $stmt->get_result();
+        $items = $result->fetch_all(MYSQLI_ASSOC);
+
+        return $items;
+    }
+
+    //questi sono i bestseller, come top rated sono più facili da gestire
+    public function getTopRatedItems($limit = 10) {
+        $sql = "SELECT " . SELF::ITEM_COLUMNS . " 
+        FROM oggetto o 
+        WHERE o.disponibile = 1
+        ORDER BY rating DESC
+        LIMIT ?";
+
+        $stmt = $this->db->prepare($sql);
+        $limit = max(1, $limit);
+        $stmt->bind_param("i", $limit);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $items = $result->fetch_all(MYSQLI_ASSOC);
+
+        return $items;
+    }
+
+    public function getCarouselImages($limit = 5) {
+        $sql = "SELECT o.immagine AS image 
+        FROM oggetto o 
+        WHERE o.disponibile = 1
+        ORDER BY o.dataInserimento DESC
+        LIMIT ?";
+
+        $stmt = $this->db->prepare($sql);
+        $limit = max(1, $limit);
+        $stmt->bind_param("i", $limit);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $rows = $result->fetch_all(MYSQLI_ASSOC);
+
+        return array_column($rows, 'image');   //array_column fa si che arrivino direttamente le immagini fuori da un array      
+        
+    }
+
+    //copiata da chatgpt, non è stata controllata
+    public function getFeaturedUsers($limit = 3) {
+        $sql = "SELECT
+                    u.idutente AS id,
+                    u.username AS username,
+                    COALESCE(u.immagine, '') AS image,
+
+                    COALESCE((
+                        SELECT AVG(r.voto)
+                        FROM oggetto o
+                        JOIN recensione r ON r.oggetto = o.idoggetto
+                        WHERE o.venditore = u.idutente
+                    ), 0) AS rating,
+
+                    COALESCE((
+                        SELECT GROUP_CONCAT(
+                            DISTINCT c.nomecategoria
+                            SEPARATOR ', '
+                        )
+                        FROM oggetto o
+                        JOIN oggetto_ha_categoria ohc
+                            ON ohc.oggetto = o.idoggetto
+                        JOIN categoria c
+                            ON c.idcategoria = ohc.categoria
+                        WHERE o.venditore = u.idutente
+                    ), '') AS category
+
+                FROM utente u
+                WHERE u.attivo = 1
+                ORDER BY rating DESC
+                LIMIT ?";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->bind_param("i", $limit);
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+        $users = $result->fetch_all(MYSQLI_ASSOC);
+
         $stmt->close();
-        return $id;
-    } catch (mysqli_sql_exception $e) {
-        if ($e->getCode() == 1062) {    //1062 = valore duplicato su un UNIQUE
-            return false;
+
+        return $users;
+    }
+
+    public function checkLogin($email, $password){
+        $sql = "SELECT * FROM utente WHERE attivo = 1 AND email = ? LIMIT 1";
+        
+        $stmt = $this->db->prepare($sql);
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $user = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+
+        if ($user === null || !password_verify($password, $user['password'])){
+            return null;
         }
-        throw $e;
+        
+        unset($user['password']);
+        return $user;
+    }
 
-}
 
-}
+    public function usernameExists($username){
+        $stmt = $this->db->prepare("SELECT 1 FROM utente WHERE username = ? LIMIT 1");
+        $stmt->bind_param("s", $username);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        if ($result){
+            $exists = $result->num_rows > 0;
+        } else {
+            $exists = false;
+            };
+        $stmt->close();
+        return $exists;
+    }
+
+    public function emailExists($email){
+        $stmt = $this->db->prepare("SELECT 1 FROM utente WHERE email = ? LIMIT 1");
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        if ($result){
+            $exists = $result->num_rows > 0;
+        } else {
+            $exists = false;
+        };
+        $stmt->close();
+        return $exists;
+    }
+
+    public function registerUser($username, $email, $password, $nome, $cognome){
+        $hash = password_hash($password, PASSWORD_DEFAULT);
+        $sql = "INSERT INTO utente (username, email, password, nome, cognome)
+                VALUES (?, ?, ?, ?, ?)";
+        $stmt = $this->db->prepare($sql);
+        $stmt->bind_param("sssss", $username, $email, $hash, $nome, $cognome);
+        try {
+            $stmt->execute();
+            $id = $stmt->insert_id;
+            $stmt->close();
+            return $id;
+        } catch (mysqli_sql_exception $e) {
+            if ($e->getCode() == 1062) {    //1062 = valore duplicato su un UNIQUE
+                return false;
+            }
+            throw $e;
+
+        }
+
+    }
 }
 
 
