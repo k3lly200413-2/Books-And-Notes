@@ -37,9 +37,18 @@ $showDetails = true;
                         <p>Gestisci i tuoi Ordini e Acquisti.</p>
                     </div>
                 </div>
-                <?php foreach ($orderDetails as $order): ?>
-                    <?php include 'carta_ord_acq.php'; ?>
-                <?php endforeach; ?>
+                <div>
+                    <h3>In transito</h3>
+                    <?php foreach ($orderDetails as $order): ?>
+                        <?php include 'carta_ord_acq.php'; ?>
+                    <?php endforeach; ?>
+                </div>
+                <div>
+                    <h3>Ricevuti</h3>
+                    <?php foreach ($orderDetails as $order): ?>
+                        <?php include 'carta_ord_acq.php'; ?>
+                    <?php endforeach; ?>
+                </div>
             </div>
         </main>
 
