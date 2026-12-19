@@ -10,7 +10,7 @@ $showRemove = true;
             <p>Gestisci il tuo carrello.</p>
         </div>
     </div>
-    <?php foreach ($orderDetails as $order): ?>
-        <?php include ROOT.'/account/ordini_acquisti/carta_ord_acq.php'; ?>
+    <?php foreach ($order as $order): ?>
+        <?php include ROOT.'\cart\cart_card.php'; ?>
     <?php endforeach; ?>
 </div>

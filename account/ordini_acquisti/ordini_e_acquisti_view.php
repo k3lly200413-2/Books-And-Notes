@@ -11,7 +11,7 @@ $showDetails = true;
             <p>Gestisci i tuoi Ordini e Acquisti.</p>
         </div>
     </div>
-    <?php foreach ($orderDetails as $order): ?>
+    <?php foreach ($order as $order): ?>
         <?php include __DIR__ . '/carta_ord_acq.php'; ?>
     <?php endforeach; ?>
 </div>

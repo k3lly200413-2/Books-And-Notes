@@ -1,5 +1,5 @@
 <?php
-$orderDetails = [
+$order = [
     [
         'date' => '12/12/2012',
         'totale' => 123.00,
@@ -17,7 +17,4 @@ $orderDetails = [
         'usernameVendor' => 'Giancarlo Danielisi',
     ],
 ];
-
-
-
 ?>
