@@ -232,6 +232,18 @@ class DatabaseHelper{
         return $user;
 
     }
+
+
+    public function updateUser($idutente, $username, $nome, $cognome, $universita, $facolta, $anno){
+        $sql = "UPDATE utente
+                SET username = ?, nome = ?, cognome = ?, universita = ?, facolta = ?, anno = ?
+                WHERE idutente = ?";
+        $stmt = $this->db->prepare($sql);
+        $stmt->bind_param("sssssii", $username, $nome, $cognome, $universita, $facolta, $anno, $idutente);
+        $stmt->execute();
+        $stmt->close();
+        return True;
+    }
 }
 
 
