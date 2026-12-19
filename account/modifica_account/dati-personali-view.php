@@ -32,7 +32,7 @@
         <input type="password" class="form-control" placeholder="Password" aria-label="Nome">
     </div>
     <div class="d-flex">
-        <a href="account.php" class="btn btn-primary flex-fill mr-2 mt-2">Salva</a>
-        <a href="account.php" class="btn btn-secondary flex-fill mt-2">Annulla</a>
+        <a href="<?php ROOT ?>\account.php" class="btn btn-primary flex-fill mr-2 mt-2">Salva</a>
+        <a href="<?php ROOT ?>\account.php" class="btn btn-secondary flex-fill mt-2">Annulla</a>
     </div>
 </div>

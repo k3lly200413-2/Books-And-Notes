@@ -1,7 +1,7 @@
 <?php
 require_once ROOT . '/authentication.php';
 $accountUrl = isLoggedIn()
-    ? BASE_URL . '/account/account.php'
+    ? BASE_URL . '/account.php'
     : BASE_URL . '/login.php';
 
 // require_once $_SERVER['DOCUMENT_ROOT'] . '/config.php';

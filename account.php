@@ -1,5 +1,5 @@
 <?php
-require_once $_SERVER['DOCUMENT_ROOT'] . '/config.php';
+require_once 'bootstrap.php';
 $custom_css = 'account';
 $contentView = ROOT . '/account/account_view.php';
 $showNavbar = true;

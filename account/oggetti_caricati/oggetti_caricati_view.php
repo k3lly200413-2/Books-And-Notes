@@ -1,5 +1,5 @@
 <div class="container">
-    <p><a href="<?= BASE_URL ?>/index.php">Home</a> > <a href="<?= BASE_URL ?>/account/account.php">Account</a> > Oggetti Caricati</p>
+    <p><a href="<?= BASE_URL ?>/index.php">Home</a> > <a href="<?= BASE_URL ?>/account.php">Account</a> > Oggetti Caricati</p>
     <div class="row">
         <div class="col">
             <img src="<?= BASE_URL ?>/img/default-profile.webp" alt="user pfp">
