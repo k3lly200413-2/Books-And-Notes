@@ -17,7 +17,7 @@ $accountUrl = isLoggedIn()
           href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
 
     <!-- CSS personalizzato -->
-    <link rel="stylesheet" href="base_style.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/template.css">
 
 </head>
 

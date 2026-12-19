@@ -1,0 +1,9 @@
+/* breadcrumb: charcoal text, olive only for the hover */
+.sub-nav a {
+        color: var(--color-5);
+        text-decoration: underline;
+}
+
+.sub-nav a:hover {
+        color: var(--color-3);
+}
