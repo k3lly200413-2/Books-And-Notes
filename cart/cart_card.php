@@ -1,13 +1,13 @@
 <?php
 /* expects: $order (date, totale, address, orderNumber, title, usernameVendor)
    optional: image, itemId */
-$title          = htmlspecialchars($order['title']);
-$usernameVendor = htmlspecialchars($order['usernameVendor']);
-$date           = htmlspecialchars($order['date']);
-$address        = htmlspecialchars($order['address']);
-$orderNumber    = (int)$order['orderNumber'];
-$totale         = number_format((float)$order['totale'], 2, ',', '.');
-$image          = BASE_URL . '/' . ltrim($order['image'] ?? 'img/a2b17204-7a8b-4319-88c1-497ffad67192.webp', '/');
+$title          = htmlspecialchars($single_order['title']);
+$usernameVendor = htmlspecialchars($single_order['usernameVendor']);
+$date           = htmlspecialchars($single_order['date']);
+$address        = htmlspecialchars($single_order['address']);
+$orderNumber    = (int)$single_order['orderNumber'];
+$totale         = number_format((float)$single_order['totale'], 2, ',', '.');
+$image          = BASE_URL . '/' . ltrim($single_order['image'] ?? 'img/a2b17204-7a8b-4319-88c1-497ffad67192.webp', '/');
 ?>
 <div class="main-order card mb-3">
     <div class="card-body">
@@ -32,7 +32,7 @@ $image          = BASE_URL . '/' . ltrim($order['image'] ?? 'img/a2b17204-7a8b-4
                     <!-- placeholder: remove will use the real item id once the data comes from the DB -->
                     <form method="post" action="<?= BASE_URL ?>/cart/cart-action.php" class="m-0">
                         <input type="hidden" name="action" value="remove">
-                        <input type="hidden" name="oggetto" value="<?= (int)($order['itemId'] ?? 0) ?>">
+                        <input type="hidden" name="oggetto" value="<?= (int)($single_order['itemId'] ?? 0) ?>">
                         <button type="submit" class="follow-button btn btn-sm btn-outline-danger">Rimuovi</button>
                     </form>
                 </div>

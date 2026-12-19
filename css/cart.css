@@ -52,3 +52,10 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
+
+@media (min-width: 992px) {
+    .sticky-summary {
+        position: sticky;
+        top: 80px;           /* a bit more than the header's height */
+    }
+}
