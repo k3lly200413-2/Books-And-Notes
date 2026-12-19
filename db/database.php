@@ -254,6 +254,20 @@ class DatabaseHelper{
         $stmt->execute();
         $stmt->close();
     }
+ 
+    public function removeFromCart($idUtente, $idOggetto) {
+        // quantity 1: remove the row
+        $stmt = $this->db->prepare("DELETE FROM carrello WHERE utente = ? AND oggetto = ? AND quantita <= 1");
+        $stmt->bind_param("ii", $idUtente, $idOggetto);
+        $stmt->execute();
+        $stmt->close();
+
+        // quantity above 1: take one away
+        $stmt = $this->db->prepare("UPDATE carrello SET quantita = quantita - 1 WHERE utente = ? AND oggetto = ? AND quantita > 1");
+        $stmt->bind_param("ii", $idUtente, $idOggetto);
+        $stmt->execute();
+        $stmt->close();
+    }
 
 }
 

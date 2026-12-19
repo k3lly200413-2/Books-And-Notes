@@ -12,6 +12,8 @@ if ($itemId > 0) {
     }
 }
 
+$back = $_POST['return'] ?? '';
+
 if ($back === '' || $back[0] !== '/' || str_starts_with($back, '//')) {
     $back = BASE_URL . '/index.php';
 }
