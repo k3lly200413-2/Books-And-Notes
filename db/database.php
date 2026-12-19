@@ -219,6 +219,19 @@ class DatabaseHelper{
         }
 
     }
+
+    public function getUser($idutente){
+        $sql = "SELECT idutente, username, email, nome, cognome, immagine, universita, facolta, anno
+               FROM utente
+               WHERE idutente = ? AND attivo = 1";
+        $stmt = $this->db->prepare($sql);
+        $stmt->bind_param("i", $idutente);
+        $stmt->execute();
+        $user = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        return $user;
+
+    }
 }
 
 
