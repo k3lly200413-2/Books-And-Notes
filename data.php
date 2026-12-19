@@ -17,4 +17,7 @@ $orderDetails = [
         'usernameVendor' => 'Giancarlo Danielisi',
     ],
 ];
+
+$custom_css = '';
+
 ?>

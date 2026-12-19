@@ -19,6 +19,8 @@ $accountUrl = isLoggedIn()
     <!-- CSS personalizzato -->
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/template.css">
 
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/<?= $custom_css ?>.css">
+
 </head>
 
 <body>
