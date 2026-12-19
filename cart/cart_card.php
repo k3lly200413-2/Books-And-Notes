@@ -29,7 +29,7 @@ $itemUrl        = BASE_URL . '/item/item.php?id=' . $itemId;
                 <p class="text-muted mb-2">Quantità: <?= $quantity ?></p>
 
                 <div class="mt-auto">
-                    <form method="post" action="<?= BASE_URL ?>/cart/cart-action.php" class="m-0">
+                    <form method="post" action="<?= BASE_URL ?>/cart-action.php" class="m-0">
                         <input type="hidden" name="action" value="remove">
                         <input type="hidden" name="oggetto" value="<?= $itemId ?>">
                         <button type="submit" class="follow-button btn btn-sm btn-outline-danger">Rimuovi</button>

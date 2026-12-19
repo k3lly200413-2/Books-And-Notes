@@ -1,9 +1,10 @@
 <?php
-$title    = htmlspecialchars($book['title']);
-$author   = htmlspecialchars($book['author']);
-$image    = htmlspecialchars(BASE_URL . '/' . $book['image']);
-$rating   = number_format($book['rating'], 1);
-$price    = '€' . number_format($book['price'], 2);
+$title      = htmlspecialchars($book['title']);
+$author     = htmlspecialchars($book['author']);
+$image      = htmlspecialchars(BASE_URL . '/' . $book['image']);
+$rating     = number_format($book['rating'], 1);
+$price      = '€' . number_format($book['price'], 2);
+$id         = (int)$book['id'];
 ?>
 
 <div class="card-wrapper" data-book-id="<?= (int)$book['id'] ?>">
@@ -38,14 +39,19 @@ $price    = '€' . number_format($book['price'], 2);
             <div class="row-bottom">
                 <p class="new-price"><b><?= $price ?></b></p>
                 <div>
-                    <button class="cart" type="button" aria-label="Add to cart">
-                        <svg xmlns="http://www.w3.org/2000/svg" id="cart-button-empty"
-                                                viewBox="10 10 20 20" width="23" height="23" fill="none">
-                                            <path d="M17.0833 21.875C17.0833 23.475 18.3999 24.7917 19.9999 24.7917C21.5999 24.7917 22.9166 23.475 22.9166 21.875" stroke="var(--icon-1, #3B61EB)" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M17.3416 11.6665L14.325 14.6915" stroke="var(--icon-2, #3B61EB)" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                                            <path d="M22.6582 11.6665L25.6749 14.6915" stroke="var(--icon-3, #3B61EB)" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                                            <path d="M11.6665 16.5417C11.6665 15 12.4915 14.875 13.5165 14.875H26.4832C27.5082 14.875 28.3332 15 28.3332 16.5417C28.3332 18.3333 27.5082 18.2083 26.4832 18.2083H13.5165C12.4915 18.2083 11.6665 18.3333 11.6665 16.5417Z" stroke="var(--icon-4, #3B61EB)" stroke-width="1.5" fill="none"/><path d="M12.9167 18.3335L14.0917 25.5335C14.3584 27.1502 15.0001 28.3335 17.3834 28.3335H22.4084C25.0001 28.3335 25.3834 27.2002 25.6834 25.6335L27.0834 18.3335" stroke="var(--icon-5, #3B61EB)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-                        </svg>
-                    </button>
+                    <form method="post" action="<?= BASE_URL ?>/cart-action.php">
+                        <input type="hidden" name="return" value="<?= htmlspecialchars($_SERVER['REQUEST_URI']) ?>">
+                        <input type="hidden" name="action" value="add">
+                        <input type="hidden" name="oggetto" value="<?= $id ?>">
+                        <button class="cart" type="submit" aria-label="Add to cart">
+                            <svg xmlns="http://www.w3.org/2000/svg" id="cart-button-empty"
+                                                    viewBox="10 10 20 20" width="23" height="23" fill="none">
+                                                <path d="M17.0833 21.875C17.0833 23.475 18.3999 24.7917 19.9999 24.7917C21.5999 24.7917 22.9166 23.475 22.9166 21.875" stroke="var(--icon-1, #3B61EB)" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M17.3416 11.6665L14.325 14.6915" stroke="var(--icon-2, #3B61EB)" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                                <path d="M22.6582 11.6665L25.6749 14.6915" stroke="var(--icon-3, #3B61EB)" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                                <path d="M11.6665 16.5417C11.6665 15 12.4915 14.875 13.5165 14.875H26.4832C27.5082 14.875 28.3332 15 28.3332 16.5417C28.3332 18.3333 27.5082 18.2083 26.4832 18.2083H13.5165C12.4915 18.2083 11.6665 18.3333 11.6665 16.5417Z" stroke="var(--icon-4, #3B61EB)" stroke-width="1.5" fill="none"/><path d="M12.9167 18.3335L14.0917 25.5335C14.3584 27.1502 15.0001 28.3335 17.3834 28.3335H22.4084C25.0001 28.3335 25.3834 27.2002 25.6834 25.6335L27.0834 18.3335" stroke="var(--icon-5, #3B61EB)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                            </svg>
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>

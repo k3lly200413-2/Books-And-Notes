@@ -245,6 +245,16 @@ class DatabaseHelper{
         return $rows;
     }
 
+    public function addToCart($idUtente, $idOggetto) {
+        $sql = "INSERT INTO carrello (oggetto, utente, quantita)
+                VALUES (?, ?, 1)
+                ON DUPLICATE KEY UPDATE quantita = quantita + 1";
+        $stmt = $this->db->prepare($sql);
+        $stmt->bind_param("ii", $idOggetto, $idUtente);
+        $stmt->execute();
+        $stmt->close();
+    }
+
 }
 
 
