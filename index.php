@@ -12,5 +12,5 @@
 
         $showNavbar = true;  //utile solo se in alcune pagine non serve
         $contentView = ROOT . '/home/home.php';
-        require ROOT . '/template/base.php';
+        require $contentView;
     ?>
