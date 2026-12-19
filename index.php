@@ -11,6 +11,8 @@
         $featuredUsers = $dbh->getFeaturedUsers(3);
 
         $showNavbar = true;  //utile solo se in alcune pagine non serve
-        $contentView = ROOT . '/home/home.php';
-        require $contentView;
+        $custom_css = 'home';
+
+        $contentView = ROOT . '/home/home_view.php';
+        require ROOT . '/template/base.php';
     ?>
