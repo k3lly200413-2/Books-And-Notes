@@ -1,9 +1,8 @@
 <?php
-// $accountUrl = isLoggedIn()
-//     ? BASE_URL . '/account/account.php'
-//     : BASE_URL . '/login.php';
+$accountUrl = isLoggedIn()
+    ? BASE_URL . '/account/account.php'
+    : BASE_URL . '/login.php';
 
-$accountUrl = BASE_URL . '/account/account.php';
 // require_once $_SERVER['DOCUMENT_ROOT'] . '/config.php';
 
 ?>
