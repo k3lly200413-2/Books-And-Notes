@@ -11,6 +11,7 @@ $projectRoot = realpath(ROOT);
 $documentRoot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
 
 $baseUrl = '';
+$custom_css = '';
 
 if ($projectRoot !== false && $documentRoot !== false) {
 

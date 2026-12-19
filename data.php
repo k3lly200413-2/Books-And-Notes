@@ -18,6 +18,6 @@ $orderDetails = [
     ],
 ];
 
-$custom_css = '';
+
 
 ?>
