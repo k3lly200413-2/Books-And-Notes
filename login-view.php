@@ -6,7 +6,7 @@
         </div>
     <?php endif; ?>
 
-    <form>
+    <form method="post" action="">
         <div>
             <h5><label for="email">Email</label></h5>
             <input type="email" class="form-control" id="email" name="email"
