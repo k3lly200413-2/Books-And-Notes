@@ -39,10 +39,14 @@ if ($projectRoot !== false && $documentRoot !== false) {
     }
 }
 
+function imageUrl($file, $default = 'default-profile.webp') {
+    return BASE_URL . '/img/' . rawurlencode(basename($file ?: $default));
+}
+
 define('BASE_URL', rtrim($baseUrl, '/'));
 define('DB_HOST', 'localhost');
 define('DB_USER', 'root');
-define('DB_PASSWORD', '');  //metti la tua password
+define('DB_PASSWORD', 'S3RveL!wow?=');  //metti la tua password
 define('DB_NAME', 'books_and_notes');
 define('DB_PORT', 3306);
 
