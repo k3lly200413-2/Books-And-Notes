@@ -8,7 +8,7 @@ function requireLogin(){
     if (!isLoggedIn()){
         header('Location: ' . BASE_URL . '/login.php');
         exit;
-        }
+    }
 }
 
 ?>

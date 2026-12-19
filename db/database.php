@@ -219,6 +219,32 @@ class DatabaseHelper{
         }
 
     }
+
+    public function getCartItems($idUtente) {
+        $sql = "SELECT g.idoggetto                              AS itemId,
+                    g.titolo                                 AS title,
+                    g.immagine                               AS image,
+                    v.username                               AS usernameVendor,
+                    c.quantita                               AS quantity,
+                    g.prezzo * c.quantita                    AS totale,
+                    DATE_FORMAT(g.dataInserimento, '%d/%m/%Y') AS date,
+                    ''                                       AS address,
+                    0                                        AS orderNumber
+                FROM carrello c
+                JOIN oggetto g ON g.idoggetto = c.oggetto
+                JOIN utente v  ON v.idutente = g.venditore
+                WHERE c.utente = ? AND g.disponibile = 1
+                ORDER BY g.titolo";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->bind_param("i", $idUtente);
+        $stmt->execute();
+        $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+
+        return $rows;
+    }
+
 }
 
 
