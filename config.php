@@ -39,6 +39,10 @@ if ($projectRoot !== false && $documentRoot !== false) {
     }
 }
 
+function imageUrl($file, $default = 'default-profile.webp') {
+    return BASE_URL . '/img/' . rawurlencode(basename($file ?: $default));
+}
+
 define('BASE_URL', rtrim($baseUrl, '/'));
 define('DB_HOST', 'localhost');
 define('DB_USER', 'root');

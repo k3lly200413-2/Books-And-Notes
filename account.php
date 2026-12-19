@@ -1,7 +1,17 @@
 <?php
-require_once 'bootstrap.php';
+require_once __DIR__ . '/bootstrap.php';
+requireLogin();
+
+$user = $dbh->getUser($_SESSION['idutente']);
+if (!$user){
+    header('Location: ' . BASE_URL . '/logout.php');
+    exit;
+}
+$profileImage = imageUrl($user['immagine']);
+
+$pageTitle = "Books & Notes - Account";
 $custom_css = 'account';
-$contentView = ROOT . '/account/account_view.php';
+$contentView = ROOT . '/account/account-view.php';
 $showNavbar = true;
 require ROOT . '/template/base.php';
 ?>

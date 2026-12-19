@@ -269,6 +269,30 @@ class DatabaseHelper{
         $stmt->close();
     }
 
+    public function getUser($idutente){
+        $sql = "SELECT idutente, username, email, nome, cognome, immagine, universita, facolta, anno
+               FROM utente
+               WHERE idutente = ? AND attivo = 1";
+        $stmt = $this->db->prepare($sql);
+        $stmt->bind_param("i", $idutente);
+        $stmt->execute();
+        $user = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        return $user;
+
+    }
+
+
+    public function updateUser($idutente, $username, $nome, $cognome, $universita, $facolta, $anno){
+        $sql = "UPDATE utente
+                SET username = ?, nome = ?, cognome = ?, universita = ?, facolta = ?, anno = ?
+                WHERE idutente = ?";
+        $stmt = $this->db->prepare($sql);
+        $stmt->bind_param("sssssii", $username, $nome, $cognome, $universita, $facolta, $anno, $idutente);
+        $stmt->execute();
+        $stmt->close();
+        return True;
+    }
 }
 
 
