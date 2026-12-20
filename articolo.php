@@ -1,7 +1,13 @@
 <?php 
-require_once 'bootstrap.php'
-$custom_css = 'articolo';
-$contentView = ROOT . '/articolo/articolo_view.php';
-$showNavbar = true;
-require ROOT . '/template/base.php';
+    require_once 'bootstrap.php';
+    $itemId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    $item = $itemId ? $dbh->getItem($itemId) : null;
+
+    if ($item === null) {
+        http_response_code(404);
+    }
+    $custom_css = 'articolo';
+    $contentView = ROOT . '/articolo/articolo_view.php';
+    $showNavbar = true;
+    require ROOT . '/template/base.php';
 ?>

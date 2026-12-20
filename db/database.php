@@ -7,9 +7,10 @@ class DatabaseHelper{
     //The COALESCE() function returns the first non-null value in a list.
     //gli alias servono perché in card.php sono scritti così
     private const ITEM_COLUMNS =
-        "o.idoggetto AS id, o.titolo AS title, COALESCE(o.autore, '') AS author,
-         o.immagine AS image, o.prezzo AS price, o.tipo AS type,
-         COALESCE((SELECT AVG(r.voto) FROM recensione r WHERE r.oggetto = o.idoggetto), 0) AS rating";
+    "o.idoggetto AS id, o.titolo AS title, COALESCE(o.autore, '') AS author,
+     o.immagine AS image, o.prezzo AS price, o.nuovo_prezzo AS new_price,
+     COALESCE(o.nuovo_prezzo, o.prezzo) AS final_price, o.tipo AS type,
+     COALESCE((SELECT AVG(r.voto) FROM recensione r WHERE r.oggetto = o.idoggetto), 0) AS rating";
 
 
     public function __construct($servername, $username, $password, $dbname, $port) {
@@ -244,6 +245,54 @@ class DatabaseHelper{
         $stmt->close();
         return True;
     }
+
+    public function getItem($itemId) {
+        $sql = "SELECT " . self::ITEM_COLUMNS . ",
+                    COALESCE(o.descrizione, '') AS description,
+                    o.dataInserimento AS inserted_at,
+                    o.disponibile AS available,
+                    u.idutente AS seller_id,
+                    u.username AS seller_name,
+                    COALESCE((
+                        SELECT GROUP_CONCAT(c.nomecategoria SEPARATOR ', ')
+                        FROM oggetto_ha_categoria ohc
+                        JOIN categoria c ON c.idcategoria = ohc.categoria
+                        WHERE ohc.oggetto = o.idoggetto
+                    ), '') AS categories
+                FROM oggetto o
+                JOIN utente u ON u.idutente = o.venditore
+                WHERE o.idoggetto = ?";
+
+        $stmt = $this->db->prepare($sql);
+        $itemId = (int)$itemId;
+        $stmt->bind_param("i", $itemId);
+        $stmt->execute();
+        $item = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+
+        if ($item) {
+            // copertina per prima, poi le immagini extra
+            $item['images'] = array_merge([$item['image']], $this->getItemImages($item['id']));
+        }
+
+        return $item ?: null;
+    }
+
+    public function getItemImages($itemId) {
+    $sql = "SELECT percorso AS src
+            FROM immagine_oggetto
+            WHERE oggetto = ?
+            ORDER BY ordine, idimmagine";
+
+    $stmt = $this->db->prepare($sql);
+    $itemId = (int)$itemId;
+    $stmt->bind_param("i", $itemId);
+    $stmt->execute();
+    $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+    $stmt->close();
+
+    return array_column($rows, 'src');
+}
 
     public function getCartItems($idUtente) {
         $sql = "SELECT g.idoggetto                              AS itemId,

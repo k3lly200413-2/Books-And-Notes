@@ -1,37 +1,23 @@
 <?php
-    require_once $_SERVER['DOCUMENT_ROOT'] . '/config.php';
+// $item arriva da item.php tramite $dbh->getItem() ed è null se l'articolo non esiste
+if ($item === null) {
+    echo '<div class="container"><p>Articolo non trovato.</p></div>';
+    return;
+}
 
-    // fake data, to be replaced by a DB query later
-    $item = [
-        'id'          => 1,
-        'titolo'      => 'Onyx Storm',
-        'autore'      => 'Rebecca Yarros',
-        'descrizione' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit...',
-        'prezzo'      => 10.00,
-        'old_price'   => 13.00,
-        'condizione'  => 'Ottime',
-        'venditore'   => 'SomeUsername',
-        'images'      => [
-            ['src' => '/img/a2b17204-7a8b-4319-88c1-497ffad67192.webp', 'alt' => 'Fronte'],
-            ['src' => '/img/f3af7799-f885-4c78-9ed9-ae32960dcb19.webp', 'alt' => 'Retro'],
-            ['src' => '/img/text_img_1.svg',   'alt' => 'Foto 3'],
-            ['src' => '/img/test_image_2.svg', 'alt' => 'Foto 4'],
-            ['src' => '/img/test_image_3.svg', 'alt' => 'Foto 5'],
-        ],
-    ];
-
-    // test the gallery with 1 to 5 images: item.php?n=1 ... item.php?n=5
-    $n = max(1, min(5, (int)($_GET['n'] ?? 5)));
-    $item['images'] = array_slice($item['images'], 0, $n);
-?>
-<?php
-    $images = array_slice($item['images'], 0, 5);       // show at most 5
-    if (count($images) === 0) {
-        $images = [['src' => '/img/placeholder.webp', 'alt' => 'Nessuna immagine']];
-    }
-    $count = count($images);
+// nel DB c'è una sola immagine per oggetto; il ciclo resta pronto per averne di più
+$images = [];
+foreach ($item['images'] as $i => $src) {
+    $images[] = ['src' => '/' . ltrim($src, '/'), 'alt' => $item['title'] . ' - foto ' . ($i + 1)];
+}
+if (count($images) === 0) {
+    $images = [['src' => '/img/placeholder.webp', 'alt' => 'Nessuna immagine']];
+}
+$images = array_slice($images, 0, 5);   // al massimo 5
+$count = count($images);
 ?>
 <div class="container">
+    <p><a href="<?= BASE_URL ?>\index.php">Home</a> > Articolo</p>
     <div class="row">
         <div class="col-lg-8 mb-3">
             <div class="gallery gallery--<?= $count ?>">
@@ -44,15 +30,38 @@
             </div>
         </div>
         <div class="col-lg-4">
-            <h2><?= htmlspecialchars($item['titolo']) ?></h2>
-            <p><?= htmlspecialchars($item['autore']) ?> · <?= htmlspecialchars($item['condizione']) ?></p>
+            <h2><?= htmlspecialchars($item['title']) ?></h2>
             <p>
-                <span class="new-price"><?= number_format($item['prezzo'], 2, ',', '.') ?> €</span>
-                <span class="old-price"><?= number_format($item['old_price'], 2, ',', '.') ?> €</span>
+                <?= htmlspecialchars($item['author']) ?>
+                <?php if (!empty($item['condizione'])): ?>
+                    · <?= htmlspecialchars($item['condizione']) ?>
+                <?php endif; ?>
             </p>
-            <p><?= htmlspecialchars($item['descrizione']) ?></p>
-            <a href="#buy" class="follow-button small mb-2 d-block">Acquista</a>
-            <a href="#chat" class="follow-button small d-block">Chiedi info</a>
+            <p>
+                <?php if ($item['new_price'] !== null): ?>
+                    <span class="new-price"><?= number_format($item['new_price'], 2, ',', '.') ?> €</span>
+                    <span class="old-price"><?= number_format($item['price'], 2, ',', '.') ?> €</span>
+                <?php else: ?>
+                    <span class="new-price"><?= number_format($item['price'], 2, ',', '.') ?> €</span>
+                <?php endif; ?>
+            </p>
+            <p><?= nl2br(htmlspecialchars($item['description'])) ?></p>
+            <?php if ($item['available']): ?>
+                <form method="post" action="<?= BASE_URL ?>/cart-action.php">
+                    <input type="hidden" name="return" value="<?= htmlspecialchars($_SERVER['REQUEST_URI']) ?>">
+                    <input type="hidden" name="action" value="add">
+                    <input type="hidden" name="oggetto" value="<?= $itemId ?>">
+                    <button class="follow-button small mb-2 d-block" type="submit" aria-label="Buy">
+                        Acquista
+                    </button>
+                </form>
+                <!-- <a href="#buy" class="follow-button small mb-2 d-block">Acquista</a> -->
+            <?php else: ?>
+                <p><em>Non più disponibile</em></p>
+            <?php endif; ?>
+            <button class="follow-button small mb-2 d-block" type="submit" aria-label="Buy">
+                Chiedi Info
+            </button>
         </div>
     </div>
 </div>

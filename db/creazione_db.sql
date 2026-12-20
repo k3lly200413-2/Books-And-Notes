@@ -39,6 +39,7 @@ CREATE TABLE IF NOT EXISTS `oggetto` (
     `descrizione` TEXT NULL,
     `immagine` VARCHAR(100) NOT NULL,
     `prezzo` DECIMAL(8,2) NOT NULL,
+    `nuovo_prezzo`DECIMAL(8, 2) NULL,
     `dataInserimento` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `disponibile` TINYINT NOT NULL DEFAULT 1,
     `venditore` INT NOT NULL,
@@ -60,6 +61,18 @@ CREATE TABLE IF NOT EXISTS `oggetto_ha_categoria` (
       ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT `fk_ohc_categoria`
       FOREIGN KEY (`categoria`) REFERENCES `categoria` (`idcategoria`)
+      ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS `immagine_oggetto` (
+    `idimmagine` INT NOT NULL AUTO_INCREMENT,
+    `oggetto` INT NOT NULL,
+    `percorso` VARCHAR(100) NOT NULL,
+    `ordine` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    PRIMARY KEY (`idimmagine`),
+    INDEX `fk_immagine_oggetto_idx` (`oggetto`, `ordine`),
+    CONSTRAINT `fk_immagine_oggetto`
+      FOREIGN KEY (`oggetto`) REFERENCES `oggetto` (`idoggetto`)
       ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE = InnoDB;
 

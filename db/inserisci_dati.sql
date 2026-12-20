@@ -20,3 +20,9 @@ SET @oggetto_id = LAST_INSERT_ID();
 
 INSERT INTO `oggetto_ha_categoria` (`oggetto`, `categoria`)
 VALUES (@oggetto_id, @categoria_id);
+
+INSERT INTO `immagine_oggetto` (`oggetto`, `percorso`, `ordine`) VALUES
+  (@oggetto_id, 'img/f3af7799-f885-4c78-9ed9-ae32960dcb19.webp', 1),
+  (@oggetto_id, 'img/text_img_1.svg', 2),
+  (@oggetto_id, 'img/test_image_2.svg', 3),
+  (@oggetto_id, 'img/test_image_3.svg', 4);
