@@ -1,71 +1,38 @@
 <?php
-$date           = htmlspecialchars($order['date']);
-$totale         = number_format($order['totale']);
-$address        = htmlspecialchars($order['address']);
-$orderNumber    = number_format($order['orderNumber']);
-$title          = htmlspecialchars($order['title']);
-$usernameVendor = htmlspecialchars($order['usernameVendor']);
-?> 
-            <div class="row top-part mt-3 ">
-                    <div class="col">
-                        <div class="row mb-0 pb-0">
-                            <div class="col">
-                                <p>DATA ORDINE:</p>
-                            </div>
-                            <div class="col">
-                                <p>TOTALE</p>
-                            </div>
-                            <div class="col">
-                                <p>INVIA A </p>
-                            </div>
-                            <div class="col">
-                                <p>ORDINE # <?= $orderNumber ?></p>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col">
-                                <p><?= $date ?></p>
-                            </div>
-                            <div class="col">
-                                <p><?= $totale ?></p>
-                            </div>
-                            <div class="col">
-                                <p><?= $address ?></p>
-                            </div>
-                            <div class="col">
-                                <p></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row top-part">
-                    <div class="col main-order">
-                        <div class="row">
-                            <div class="col">
-                                <img src="<?= BASE_URL ?>\img\a2b17204-7a8b-4319-88c1-497ffad67192.webp" alt="SomeImage" style="max-width: 150px; max-height: 150px">
-                            </div>
-                            <div class="col pt-3 mt-3">
-                                <?= $title ?>
-                                <div class="row">
-                                    <div class="col pt-3 mt-3">
-                                        <?= $usernameVendor ?>
-                                    </div>
-                                    <div class="col pt-3 mt-3 text-center">
-                                        <a href="#Review">
-                                            <?php if (!empty($showDetails)): ?>
-                                                <button type="button" class="follow-button" aria-label="Details">
-                                                    DETAILS
-                                                </button>
-                                            <?php endif; ?>
-                                            <?php if (!empty($showRemove)): ?>
-                                                <button type="button" class="follow-button" aria-label="Remove">
-                                                    REMOVE
-                                                </button>
-                                            <?php endif ?>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+/* expects: $order (orderNumber, date, totale, address)
+   optional flag: $showDetails */
+$orderNumber = (int)$order['orderNumber'];
+$date        = htmlspecialchars($order['date']);
+$totale      = number_format((float)$order['totale'], 2, ',', '.');
+$address     = htmlspecialchars($order['address']);
+$showDetails = $showDetails ?? false;
+?>
+<div class="card mb-3">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 col-md-3">
+                <small class="text-muted text-uppercase d-block">Data ordine</small>
+                <?= $date ?>
+            </div>
+            <div class="col-6 col-md-3">
+                <small class="text-muted text-uppercase d-block">Totale</small>
+                <?= $totale ?> €
+            </div>
+            <div class="col-6 col-md-3 mt-3 mt-md-0">
+                <small class="text-muted text-uppercase d-block">Invia a</small>
+                <?= $address ?>
+            </div>
+            <div class="col-6 col-md-3 mt-3 mt-md-0">
+                <small class="text-muted text-uppercase d-block">Ordine #</small>
+                <?= $orderNumber ?>
+            </div>
+        </div>
+
+        <?php if ($showDetails): ?>
+            <div class="text-right mt-3">
+                <a class="btn btn-sm btn-primary"
+                   href="<?= BASE_URL ?>/account/ordini_acquisti/dettaglio.php?id=<?= $orderNumber ?>">Dettagli</a>
+            </div>
+        <?php endif; ?>
+    </div>
+</div>

@@ -1,4 +1,4 @@
-<?php /* cart_summary.php expects: $orderCount, $total */ ?>
+<?php /* expects: $orderCount, $total */ ?>
 <div class="card main-order">
     <div class="card-body">
         <h5 class="card-title">Riepilogo</h5>
@@ -10,6 +10,14 @@
             <span>Totale</span>
             <span><?= number_format($total, 2, ',', '.') ?> €</span>
         </div>
-        <a href="<?= BASE_URL ?>/cart/checkout.php" class="btn btn-primary btn-block">Procedi all'ordine</a>
+
+        <form method="post" action="<?= BASE_URL ?>/checkout.php">
+            <div class="form-group">
+                <label for="indirizzo">Indirizzo di spedizione</label>
+                <input type="text" class="form-control" id="indirizzo" name="indirizzo"
+                       maxlength="200" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Procedi all'ordine</button>
+        </form>
     </div>
 </div>
