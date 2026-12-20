@@ -10,7 +10,7 @@
             <p>Gestisci i tuoi Ordini e Acquisti.</p>
         </div>
     </div>
-    <?php foreach ($orderDetails as $order): ?>
+    <?php /*foreach ($orderDetails as $order): ?> 
         <?php include __DIR__ .'/carta_ogg_car.php'; ?>
-    <?php endforeach; ?>
+    <?php endforeach; */?>
 </div>
