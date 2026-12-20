@@ -364,6 +364,25 @@ class DatabaseHelper{
         $stmt->close();
         return $rows;
     }
+
+    public function getOrderItems($idUtente) {
+        $sql = "SELECT d.ordine   AS orderNumber,
+                    d.oggetto  AS itemId,
+                    d.quantita AS quantity,
+                    g.titolo   AS title,
+                    COALESCE(g.autore, '') AS author,
+                    g.immagine AS image
+                FROM dettaglio_ordine d
+                JOIN ordine o  ON o.idordine = d.ordine
+                JOIN oggetto g ON g.idoggetto = d.oggetto
+                WHERE o.acquirente = ?";
+        $stmt = $this->db->prepare($sql);
+        $stmt->bind_param("i", $idUtente);
+        $stmt->execute();
+        $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+        return $rows;
+    }
     
 }
 
