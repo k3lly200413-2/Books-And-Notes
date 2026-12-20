@@ -220,6 +220,31 @@ class DatabaseHelper{
 
     }
 
+    public function getUser($idutente){
+        $sql = "SELECT idutente, username, email, nome, cognome, immagine, universita, facolta, anno
+               FROM utente
+               WHERE idutente = ? AND attivo = 1";
+        $stmt = $this->db->prepare($sql);
+        $stmt->bind_param("i", $idutente);
+        $stmt->execute();
+        $user = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        return $user;
+
+    }
+
+
+    public function updateUser($idutente, $username, $nome, $cognome, $universita, $facolta, $anno){
+        $sql = "UPDATE utente
+                SET username = ?, nome = ?, cognome = ?, universita = ?, facolta = ?, anno = ?
+                WHERE idutente = ?";
+        $stmt = $this->db->prepare($sql);
+        $stmt->bind_param("sssssii", $username, $nome, $cognome, $universita, $facolta, $anno, $idutente);
+        $stmt->execute();
+        $stmt->close();
+        return True;
+    }
+
     public function getCartItems($idUtente) {
         $sql = "SELECT g.idoggetto                              AS itemId,
                     g.titolo                                 AS title,
@@ -269,30 +294,77 @@ class DatabaseHelper{
         $stmt->close();
     }
 
-    public function getUser($idutente){
-        $sql = "SELECT idutente, username, email, nome, cognome, immagine, universita, facolta, anno
-               FROM utente
-               WHERE idutente = ? AND attivo = 1";
-        $stmt = $this->db->prepare($sql);
-        $stmt->bind_param("i", $idutente);
-        $stmt->execute();
-        $user = $stmt->get_result()->fetch_assoc();
-        $stmt->close();
-        return $user;
+    public function addOrder($idUtente, $indirizzo) {
+        $this->db->begin_transaction();
+        try {
+            // total of the cart (available items only)
+            $stmt = $this->db->prepare(
+                "SELECT SUM(o.prezzo * c.quantita)
+                FROM carrello c
+                JOIN oggetto o ON o.idoggetto = c.oggetto
+                WHERE c.utente = ? AND o.disponibile = 1");
+            $stmt->bind_param("i", $idUtente);
+            $stmt->execute();
+            $stmt->bind_result($totale);
+            $stmt->fetch();
+            $stmt->close();
 
+            if ($totale === null) {                 // empty cart
+                $this->db->rollback();
+                return false;
+            }
+
+            // the order
+            $stmt = $this->db->prepare(
+                "INSERT INTO ordine (acquirente, indirizzo, totale) VALUES (?, ?, ?)");
+            $stmt->bind_param("isd", $idUtente, $indirizzo, $totale);
+            $stmt->execute();
+            $idOrdine = $stmt->insert_id;
+            $stmt->close();
+
+            // its lines, copied from the cart with the price at this moment
+            $stmt = $this->db->prepare(
+                "INSERT INTO dettaglio_ordine (ordine, oggetto, prezzo, quantita)
+                SELECT ?, o.idoggetto, o.prezzo, c.quantita
+                FROM carrello c
+                JOIN oggetto o ON o.idoggetto = c.oggetto
+                WHERE c.utente = ? AND o.disponibile = 1");
+            $stmt->bind_param("ii", $idOrdine, $idUtente);
+            $stmt->execute();
+            $stmt->close();
+
+            // empty the cart
+            $stmt = $this->db->prepare("DELETE FROM carrello WHERE utente = ?");
+            $stmt->bind_param("i", $idUtente);
+            $stmt->execute();
+            $stmt->close();
+
+            $this->db->commit();
+            return $idOrdine;
+        } catch (mysqli_sql_exception $e) {
+            $this->db->rollback();
+            throw $e;
+        }
     }
 
-
-    public function updateUser($idutente, $username, $nome, $cognome, $universita, $facolta, $anno){
-        $sql = "UPDATE utente
-                SET username = ?, nome = ?, cognome = ?, universita = ?, facolta = ?, anno = ?
-                WHERE idutente = ?";
-        $stmt = $this->db->prepare($sql);
-        $stmt->bind_param("sssssii", $username, $nome, $cognome, $universita, $facolta, $anno, $idutente);
+    public function getLastNOrders($amount, $idUtente) {
+        $stmt = $this->db->prepare(
+            "SELECT idordine                            AS orderNumber,
+                    DATE_FORMAT(dataOrdine, '%d/%m/%Y') AS date,
+                    totale                              AS totale,
+                    indirizzo                           AS address
+            FROM ordine
+            WHERE acquirente = ?
+            ORDER BY dataOrdine DESC, idordine DESC
+            LIMIT ?");
+        $amount = max(1, (int)$amount);
+        $stmt->bind_param("ii", $idUtente, $amount);
         $stmt->execute();
+        $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
         $stmt->close();
-        return True;
+        return $rows;
     }
+    
 }
 
 
