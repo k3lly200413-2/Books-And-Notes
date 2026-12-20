@@ -7,3 +7,4 @@ $back = $_POST['return'] ?? '';
 
 header('Location: ' . $back);
 exit;
+?>
