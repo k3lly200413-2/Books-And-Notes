@@ -16,7 +16,16 @@ VALUES
   ('libro', 'Onyx Storm', 'Rebecca Yarros',
    'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
    'img/a2b17204-7a8b-4319-88c1-497ffad67192.webp', 15.00, '2024-10-02 00:00:00', @utente_id);
-SET @oggetto_id = LAST_INSERT_ID();
+SET @onyx_id = LAST_INSERT_ID();
+
+INSERT INTO `oggetto`
+  (`tipo`, `titolo`, `autore`, `descrizione`, `immagine`, `prezzo`, `venditore`)
+VALUES
+  ('libro', 'Fourth Wing', 'Rebecca Yarros',
+   'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
+   'img/f3af7799-f885-4c78-9ed9-ae32960dcb19.webp', 12.00, @utente_id);
+  SET @fourth_id = LAST_INSERT_ID();
 
 INSERT INTO `oggetto_ha_categoria` (`oggetto`, `categoria`)
-VALUES (@oggetto_id, @categoria_id);
+VALUES (@onyx_id, @categoria_id),
+       (@fourth_id, @categoria_id);

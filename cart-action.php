@@ -1,5 +1,6 @@
 <?php
 require_once 'bootstrap.php';
+requireLogin();
 $userId = $_SESSION['idutente'];
 $itemId = (int)($_POST['oggetto'] ?? 0);
 
