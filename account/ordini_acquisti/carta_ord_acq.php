@@ -48,7 +48,8 @@ $showDetails = $showDetails ?? false;
             <?php if ($showDetails): ?>
                 <div class="text-right mt-3">
                     <a class="follow-button btn btn-sm btn-primary"
-                    href="<?= BASE_URL ?>/account/ordini_acquisti/dettaglio.php?id=<?= $orderNumber ?>">Dettagli</a>
+                     // TODO: UNDEFINED ARRAY KEY
+                    href="<?= BASE_URL ?>/articolo.php?id=<?= $it['idarticolo'] ?>">Dettagli</a>
                 </div>
             <?php endif; ?>
         <?php endforeach; ?>

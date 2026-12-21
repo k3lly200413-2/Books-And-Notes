@@ -59,7 +59,7 @@ $count = count($images);
             <?php else: ?>
                 <p><em>Non più disponibile</em></p>
             <?php endif; ?>
-            <button class="follow-button small mb-2 d-block" type="submit" aria-label="Buy">
+            <button class="follow-button small mb-2 d-block" type="submit" aria-label="Ask For Info">
                 Chiedi Info
             </button>
         </div>
