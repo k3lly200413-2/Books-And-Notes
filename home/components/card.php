@@ -4,6 +4,7 @@ $author     = htmlspecialchars($book['author']);
 $image      = htmlspecialchars(BASE_URL . '/' . $book['image']);
 $rating     = number_format($book['rating'], 1);
 $price      = '€' . number_format($book['price'], 2);
+$new_price  = '€' . number_format($book['price'], 2);
 $id         = (int)$book['id'];
 ?>
 
@@ -39,7 +40,12 @@ $id         = (int)$book['id'];
             </p>
             <p class="author"><?= $author ?></p>
             <div class="row-bottom">
-                <p class="new-price"><b><?= $price ?></b></p>
+                <?php if ($new_price !== null): ?>
+                    <span class="new-price"><?= $new_price ?></span>
+                    <span class="old-price"><?= $price ?></span>
+                <?php else: ?>
+                    <p class="new-price"><b><?= $price ?></b></p>
+                <?php endif; ?>
                 <div>
                     <form method="post" action="<?= BASE_URL ?>/cart-action.php">
                         <input type="hidden" name="return" value="<?= htmlspecialchars($_SERVER['REQUEST_URI']) ?>">
