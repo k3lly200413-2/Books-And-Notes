@@ -6,7 +6,7 @@ $usernameVendor = htmlspecialchars($single_order['usernameVendor']);
 $quantity       = (int)$single_order['quantity'];
 $totale         = number_format((float)$single_order['totale'], 2, ',', '.');
 $image          = BASE_URL . '/' . ltrim($single_order['image'], '/');
-$itemUrl        = BASE_URL . '/item/item.php?id=' . $itemId;
+$itemUrl        = BASE_URL . 'articolo.php?id=' . $itemId;
 ?>
 <div class="main-order card mb-3">
     <div class="card-body">

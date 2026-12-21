@@ -34,7 +34,7 @@ INSERT INTO `immagine_oggetto` (`oggetto`, `percorso`, `ordine`) VALUES
   (@onyx_id, 'img/a2b17204-7a8b-4319-88c1-497ffad67192.webp', 1),
   (@onyx_id, 'img/text_img_1.svg', 2),
   (@onyx_id, 'img/test_image_2.svg', 3),
-  (@onyx_id, 'img/test_image_3.svg', 4);
+  (@onyx_id, 'img/test_image_3.svg', 4),
   (@fourth_id, 'img/f3af7799-f885-4c78-9ed9-ae32960dcb19.webp', 1),
   (@fourth_id, 'img/text_img_1.svg', 2),
   (@fourth_id, 'img/test_image_2.svg', 3),

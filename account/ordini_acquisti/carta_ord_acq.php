@@ -49,7 +49,7 @@ $showDetails = $showDetails ?? false;
                 <div class="text-right mt-3">
                     <a class="follow-button btn btn-sm btn-primary"
                      // TODO: UNDEFINED ARRAY KEY
-                    href="<?= BASE_URL ?>/articolo.php?id=<?= $it['idarticolo'] ?>">Dettagli</a>
+                    href="<?= BASE_URL ?>/articolo.php?id=<?= $it['itemId'] ?>">Dettagli</a>
                 </div>
             <?php endif; ?>
         <?php endforeach; ?>
