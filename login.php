@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__  . '/bootstrap.php';
+require_once 'bootstrap.php';
 
 //verifica se l'utente è già loggato, nel caso non richiede nuovamente l'accesso
 if (isLoggedIn() == True){
@@ -31,5 +31,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
 $pageTitle   = "Books & Notes - Accedi";
 $showNavbar  = false;
 $contentView = ROOT . '/login-view.php';
+$custom_css  = "account";
 require ROOT . '/template/base.php';
 ?>

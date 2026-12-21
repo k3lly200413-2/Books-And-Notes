@@ -82,6 +82,14 @@ header > div > div {
     justify-content: space-between;
 }
 
+.home-section {
+    max-width: 1200px;
+    display: flex;
+    margin: 0 auto;
+    flex-direction: column;
+    padding: 20px;
+}
+
 @media (max-width: 1000px) {
     .logo_not_mobile{ 
         display: none; 
