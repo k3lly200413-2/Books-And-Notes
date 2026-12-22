@@ -9,7 +9,14 @@ $id         = (int)$book['id'];
 
 <div class="card-wrapper">
     <div class="card-cover">
-        <a href="<?= BASE_URL ?>/articolo.php?id=<?= $id ?>">
+        <form method="post" action="<?= BASE_URL ?>/liked-action.php">
+            <input type="hidden" name="return" value="<?= htmlspecialchars($_SERVER['REQUEST_URI']) ?>">
+            <?php if (isInWishlist($_SESSION['idUtente'], $id)): ?>
+                <input type="hidden" name="action" value="remove">
+            <?php else: ?>
+                <input type="hidden" name="action" value="remove">
+            <?php endif; ?>
+            <input type="hidden" name="oggetto" value="<?= $id ?>">
             <button class="wish btn-primary" type="button" aria-label="Add to wishlist">
                 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000000" height="14" width="14" version="1.1" id="Capa_1" viewBox="0 0 471.701 471.701" xml:space="preserve">
                     <?php include __DIR__ . '/heart.php' ?>
@@ -19,7 +26,7 @@ $id         = (int)$book['id'];
                 </svg> -->
             </button>
             <img src="<?= $image ?>" alt="<?= $title ?>">
-        </a>
+        </form>
     </div>
     <div class="card-body">
         <div class="row">

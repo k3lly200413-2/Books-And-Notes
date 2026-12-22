@@ -41,7 +41,8 @@ class DatabaseHelper{
             }
         }
 
-    private function runSqlFile($path) {
+    
+        private function runSqlFile($path) {
         $sql = file_get_contents($path);
         if ($sql === false) {
             throw new RuntimeException("Impossibile leggere $path");
@@ -53,7 +54,6 @@ class DatabaseHelper{
             }
         } while ($this->db->more_results() && $this->db->next_result());
     }
-
 
     //public functions
 
@@ -171,7 +171,6 @@ class DatabaseHelper{
         return $user;
     }
 
-
     public function usernameExists($username){
         $stmt = $this->db->prepare("SELECT 1 FROM utente WHERE username = ? LIMIT 1");
         $stmt->bind_param("s", $username);
@@ -234,7 +233,6 @@ class DatabaseHelper{
 
     }
 
-
     public function updateUser($idutente, $username, $nome, $cognome, $universita, $facolta, $anno){
         $sql = "UPDATE utente
                 SET username = ?, nome = ?, cognome = ?, universita = ?, facolta = ?, anno = ?
@@ -279,20 +277,20 @@ class DatabaseHelper{
     }
 
     public function getItemImages($itemId) {
-    $sql = "SELECT percorso AS src
-            FROM immagine_oggetto
-            WHERE oggetto = ?
-            ORDER BY ordine, idimmagine";
+        $sql = "SELECT percorso AS src
+                FROM immagine_oggetto
+                WHERE oggetto = ?
+                ORDER BY ordine, idimmagine";
 
-    $stmt = $this->db->prepare($sql);
-    $itemId = (int)$itemId;
-    $stmt->bind_param("i", $itemId);
-    $stmt->execute();
-    $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
-    $stmt->close();
+        $stmt = $this->db->prepare($sql);
+        $itemId = (int)$itemId;
+        $stmt->bind_param("i", $itemId);
+        $stmt->execute();
+        $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
 
-    return array_column($rows, 'src');
-}
+        return array_column($rows, 'src');
+    }
 
     public function getCartItems($idUtente) {
         $sql = "SELECT g.idoggetto                              AS itemId,
@@ -431,6 +429,63 @@ class DatabaseHelper{
         $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
         $stmt->close();
         return $rows;
+    }
+
+    public function getLikedItems($idUtente) {
+        $sql = "SELECT " . self::ITEM_COLUMNS . ",
+                    o.disponibile AS available
+                FROM preferito p
+                JOIN oggetto o ON o.idoggetto = p.oggetto
+                WHERE p.utente = ?
+                ORDER BY o.dataInserimento DESC";
+
+        $stmt = $this->db->prepare($sql);
+        $idUtente = (int)$idUtente;
+        $stmt->bind_param("i", $idUtente);
+        $stmt->execute();
+        $items = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+
+        return $items;
+    }
+
+    public function isInWishlist($userId, $itemId) {
+        $stmt = $this->db->prepare("SELECT 1 FROM preferito WHERE utente = ? AND oggetto = ? LIMIT 1");
+        $userId = (int)$userId;
+        $itemId = (int)$itemId;
+        $stmt->bind_param("ii", $userId, $itemId);
+        $stmt->execute();
+        $found = $stmt->get_result()->num_rows > 0;
+        $stmt->close();
+
+        return $found;
+    }
+
+    public function addToWishlist($idUtente, $idOggetto) {
+        $sql = "INSERT INTO preferito (utente, oggetto) VALUES (?, ?)
+                ON DUPLICATE KEY UPDATE utente = utente";
+
+        $stmt = $this->db->prepare($sql);
+        $idUtente = (int)$idUtente;
+        $idOggetto = (int)$idOggetto;
+        $stmt->bind_param("ii", $idUtente, $idOggetto);
+        $stmt->execute();
+        $added = $stmt->affected_rows === 1;   // true se nuovo, false se c'era già
+        $stmt->close();
+
+        return $added;
+    }
+
+    public function removeFromWishlist($idUtente, $idOggetto) {
+        $stmt = $this->db->prepare("DELETE FROM preferito WHERE utente = ? AND oggetto = ?");
+        $idUtente = (int)$idUtente;
+        $idOggetto = (int)$idOggetto;
+        $stmt->bind_param("ii", $idUtente, $idOggetto);
+        $stmt->execute();
+        $deleted = $stmt->affected_rows > 0;
+        $stmt->close();
+
+        return $deleted;
     }
     
 }
