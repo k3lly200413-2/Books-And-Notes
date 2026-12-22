@@ -7,11 +7,10 @@
 
     if ($itemId > 0) {
         if($dbh->isInWishlist($userId, $itemId)){
-            if ($action === 'remove') {
-                $dbh->removeFromWishlist($userId, $itemId);
-            } else {
-                $dbh->addToWishlist($userId, $itemId);
-            }
+            $dbh->removeFromWishlist($userId, $itemId);
+        }
+        else {
+            $dbh->addToWishlist($userId, $itemId);
         }
     }
 

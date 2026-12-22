@@ -21,6 +21,13 @@
     -ms-overflow-style: none;  /* IE and Edge */
     scrollbar-width: none;  /* Firefox */
 }
+
+.noscroll {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 8px 0 12px; 
+}
     
 /*chrome*/
 .scroll::-webkit-scrollbar{
