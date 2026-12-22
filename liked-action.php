@@ -1,17 +1,17 @@
 <?php
     require_once 'bootstrap.php';
-
     requireLogin();
 
     $userId = (int)$_SESSION['idutente'];
-    $itemId = (int)($_POST['oggetto'] ?? 0);
-    $action = $_POST['action'] ?? 'add';
+    $itemId = (int)($_POST['oggetto']);
 
     if ($itemId > 0) {
-        if ($action === 'remove') {
-            $dbh->removeFromWishlist($userId, $itemId);
-        } else {
-            $dbh->addToWishlist($userId, $itemId);
+        if($dbh->isInWishlist($userId, $itemId)){
+            if ($action === 'remove') {
+                $dbh->removeFromWishlist($userId, $itemId);
+            } else {
+                $dbh->addToWishlist($userId, $itemId);
+            }
         }
     }
 
