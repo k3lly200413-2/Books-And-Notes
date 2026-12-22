@@ -39,7 +39,7 @@ CREATE TABLE IF NOT EXISTS `oggetto` (
     `descrizione` TEXT NULL,
     `immagine` VARCHAR(100) NOT NULL,
     `prezzo` DECIMAL(8,2) NOT NULL,
-    `nuovo_prezzo`DECIMAL(8, 2) NULL,
+    `nuovo_prezzo` DECIMAL(8, 2) NULL,
     `dataInserimento` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `disponibile` TINYINT NOT NULL DEFAULT 1,
     `venditore` INT NOT NULL,

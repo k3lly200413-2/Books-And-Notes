@@ -11,11 +11,11 @@ INSERT INTO `categoria` (`nomecategoria`) VALUES ('Shmut');
 SET @categoria_id = LAST_INSERT_ID();
 
 INSERT INTO `oggetto`
-  (`tipo`, `titolo`, `autore`, `descrizione`, `immagine`, `prezzo`, `dataInserimento`, `venditore`)
+  (`tipo`, `titolo`, `autore`, `descrizione`, `immagine`, `prezzo`, `nuovo_prezzo`, `dataInserimento`, `venditore`)
 VALUES
   ('libro', 'Onyx Storm', 'Rebecca Yarros',
    'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
-   'img/a2b17204-7a8b-4319-88c1-497ffad67192.webp', 15.00, '2024-10-02 00:00:00', @utente_id);
+   'img/a2b17204-7a8b-4319-88c1-497ffad67192.webp', 15.00, 12.00, '2024-10-02 00:00:00', @utente_id);
 SET @onyx_id = LAST_INSERT_ID();
 
 INSERT INTO `oggetto`
