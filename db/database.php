@@ -488,7 +488,51 @@ class DatabaseHelper{
         return $deleted;
     }
     
+
+    public function getPublicProfile($idutente) {
+        $sql = "SELECT u.idutente AS id,
+                    u.username,
+                    u.immagine AS image,
+                    u.universita,
+                    u.facolta,
+                    COALESCE((SELECT AVG(r.voto)
+                                FROM recensione r
+                                JOIN oggetto o ON o.idoggetto = r.oggetto
+                                WHERE o.venditore = u.idutente), 0) AS rating,
+                    (SELECT COUNT(*)
+                        FROM oggetto o
+                        WHERE o.venditore = u.idutente AND o.disponibile = 1) AS items_count
+                FROM utente u
+                WHERE u.idutente = ? AND u.attivo = 1";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->bind_param("i", $idutente);
+        $stmt->execute();
+        $profile = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+
+        return $profile;   // null se non esiste
+    }
+
+
+    public function getItemsBySeller($idutente) {
+        $sql = "SELECT " . self::ITEM_COLUMNS . "
+                FROM oggetto o
+                WHERE o.venditore = ? AND o.disponibile = 1
+                ORDER BY o.dataInserimento DESC";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->bind_param("i", $idutente);
+        $stmt->execute();
+        $items = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+
+        return $items;
+    }
+
 }
+
+
 
 
 ?>
