@@ -1,6 +1,6 @@
 <div class="home-section">
     <?php if (count($items) === 0): ?>
-        <p>Non hai ancora articoli nei preferiti.</p>
+        <h2>Non hai ancora articoli nei preferiti.</h2>
     <?php else: ?>
         <div class="noscroll">
             <?php foreach ($items as $book): ?>
