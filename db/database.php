@@ -267,6 +267,38 @@ class DatabaseHelper{
         return $exists;
     }
 
+    public function getChat($chatId) {
+        $sql = "SELECT c.idchat, c.utente1 AS seller_id, c.utente2 AS buyer_id, o.titolo AS title
+                FROM chat c
+                JOIN oggetto o ON o.idoggetto = c.idOggetto
+                WHERE c.idchat = ?";
+        $stmt = $this->db->prepare($sql);
+        $chatId = (int)$chatId;
+        $stmt->bind_param("i", $chatId);
+        $stmt->execute();
+        $chat = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        return $chat;   // null se non esiste
+    }
+
+    public function getUserChats($userId) {
+        $sql = "SELECT c.idchat AS id, o.titolo AS title,
+                    IF(c.utente1 = ?, ub.username, us.username) AS other_user
+                FROM chat c
+                JOIN oggetto o ON o.idoggetto = c.idOggetto
+                JOIN utente us ON us.idutente = c.utente1
+                JOIN utente ub ON ub.idutente = c.utente2
+                WHERE c.utente1 = ? OR c.utente2 = ?
+                ORDER BY c.creataIl DESC";
+        $stmt = $this->db->prepare($sql);
+        $userId = (int)$userId;
+        $stmt->bind_param("iii", $userId, $userId, $userId);
+        $stmt->execute();
+        $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+        return $rows;
+    }
+
     public function getItem($itemId) {
         $sql = "SELECT " . self::ITEM_COLUMNS . ",
                     COALESCE(o.descrizione, '') AS description,
@@ -297,6 +329,17 @@ class DatabaseHelper{
         }
 
         return $item ?: null;
+    }
+
+    public function getSellerId($itemId) {
+        $stmt = $this->db->prepare("SELECT venditore FROM oggetto WHERE idoggetto = ? LIMIT 1");
+        $itemId = (int)$itemId;
+        $stmt->bind_param("i", $itemId);
+        $stmt->execute();
+        $row = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+
+        return $row ? (int)$row['venditore'] : null;   // null se l'oggetto non esiste
     }
 
     public function getItemImages($itemId) {

@@ -158,7 +158,7 @@ CREATE TABLE IF NOT EXISTS `chat` (
   `idchat`   INT NOT NULL,
   `utente1`  INT NOT NULL,
   `utente2`  INT NOT NULL,
-  `idOggetto`
+  `idOggetto` INT NOT NULL,
   `creataIl` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`idchat`),
   UNIQUE KEY `una_chat_per_coppia` (`utente1`, `utente2`),

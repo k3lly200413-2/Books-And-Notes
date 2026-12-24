@@ -1,19 +1,19 @@
-<?php 
-    require_once 'bootstrap.php';
-    if (isset($_GET['id'])){
-        $chatId = $_GET['id'];
-    }
-    else{
-        // chat id does not exist
-        http_response_code(404);
-    }
+<?php
+require_once 'bootstrap.php';
+requireLogin();
 
-    $vendorId = $_POST['vendorId'];
-    $itemId = $_POST['itemId'];
+$userId = (int)$_SESSION['idutente'];
+$chat = $dbh->getChat($_GET['id'] ?? 0);
 
-    $custom_css = "chat";
-    $contentView = ROOT . '/chat/chat_view.php';
-    $showNavbar = true;
-    require ROOT . '/template/base.php';
+if (!$chat || ($chat['seller_id'] != $userId && $chat['buyer_id'] != $userId)) {
+    http_response_code(404);
+    exit;
+}
 
-?>
+$chatId   = (int)$chat['idchat'];
+$username = $dbh->getUser($userId)['username'];
+
+$custom_css = "chat";
+$contentView = ROOT . '/chat/chat_view.php';
+$showNavbar = true;
+require ROOT . '/template/base.php';
