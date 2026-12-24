@@ -244,6 +244,29 @@ class DatabaseHelper{
         return True;
     }
 
+    public function addChat($sellerId, $buyerId, $itemId, $chatId){
+
+        $stmt = $this->db->prepare("INSERT IGNORE INTO chat (idchat, utente1, utente2, idOggetto) VALUES (?, ?, ?, ?)");
+        $stmt->bind_param("iiii", $chatId, $sellerId, $buyerId, $itemId);
+        $stmt->execute();
+        $stmt->close();
+    }
+
+    public function chatExists($chatId){
+        $stmt = $this->db->prepare("SELECT 1 FROM chat WHERE idchat = ? LIMIT 1");
+        $stmt->bind_param("i", $chatId);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        if ($result){
+            $exists = $result->num_rows > 0;
+        }
+        else {
+            $exists = false;
+        }
+        $stmt->close();
+        return $exists;
+    }
+
     public function getItem($itemId) {
         $sql = "SELECT " . self::ITEM_COLUMNS . ",
                     COALESCE(o.descrizione, '') AS description,

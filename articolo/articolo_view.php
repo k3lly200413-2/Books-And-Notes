@@ -59,7 +59,7 @@ $count = count($images);
             <?php else: ?>
                 <p><em>Non più disponibile</em></p>
             <?php endif; ?>
-            <form method="post" action="<?= BASE_URL ?>/chat?id=<?= generateChatId($sellerId, $_SESSION['idutente'], $itemId) ?>.php">
+            <form method="post" action="<?= BASE_URL ?>/chat.php?id=<?= generateChatId($sellerId, $_SESSION['idutente'], $itemId) ?>">
                 <input type="hidden" name="vendorId" value=<?= $sellerId ?>>
                 <input type="" name="itemId" value<?= $itemId ?>>
                 <button class="follow-button small mb-2 d-block" type="submit" aria-label="Ask For Info">

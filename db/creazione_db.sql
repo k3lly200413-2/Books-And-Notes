@@ -154,6 +154,23 @@ CREATE TABLE IF NOT EXISTS `dettaglio_ordine` (
     ON DELETE NO ACTION ON UPDATE CASCADE
 ) ENGINE = InnoDB;
 
+CREATE TABLE IF NOT EXISTS `chat` (
+  `idchat`   INT NOT NULL,
+  `utente1`  INT NOT NULL,
+  `utente2`  INT NOT NULL,
+  `idOggetto`
+  `creataIl` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`idchat`),
+  UNIQUE KEY `una_chat_per_coppia` (`utente1`, `utente2`),
+  INDEX `fk_chat_utente2_idx` (`utente2`),
+  CONSTRAINT `fk_chat_utente1`
+    FOREIGN KEY (`utente1`) REFERENCES `utente` (`idutente`)
+    ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_chat_utente2`
+    FOREIGN KEY (`utente2`) REFERENCES `utente` (`idutente`)
+    ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE = InnoDB;
+
 SET SQL_MODE=@OLD_SQL_MODE;
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
