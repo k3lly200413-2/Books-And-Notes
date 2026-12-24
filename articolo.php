@@ -6,6 +6,7 @@
     if ($item === null) {
         http_response_code(404);
     }
+    $sellerId = $item['seller_id'];
     $custom_css = 'articolo';
     $contentView = ROOT . '/articolo/articolo_view.php';
     $showNavbar = true;
