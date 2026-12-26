@@ -159,4 +159,4 @@ vite.config.ts.timestamp-*
 vendor
 vendor/
 vendor/*
-.mosquitto/*
+mosquitto/*
