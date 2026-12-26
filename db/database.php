@@ -244,6 +244,94 @@ class DatabaseHelper{
         return True;
     }
 
+    public function addChat($sellerId, $buyerId, $itemId, $chatId){
+
+        $stmt = $this->db->prepare(
+    "INSERT INTO chat (idchat, utente1, utente2, idOggetto) VALUES (?, ?, ?, ?)
+     ON DUPLICATE KEY UPDATE idchat = idchat");
+        $stmt->bind_param("siii", $chatId, $sellerId, $buyerId, $itemId);
+        $stmt->execute();
+        $stmt->close();
+    }
+
+    public function chatExists($chatId){
+        $stmt = $this->db->prepare("SELECT 1 FROM chat WHERE idchat = ? LIMIT 1");
+        $stmt->bind_param("s", $chatId);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        if ($result){
+            $exists = $result->num_rows > 0;
+        }
+        else {
+            $exists = false;
+        }
+        $stmt->close();
+        return $exists;
+    }
+
+    public function getChat($chatId) {
+        $sql = "SELECT c.idchat, c.utente1 AS seller_id, c.utente2 AS buyer_id, o.titolo AS title
+                FROM chat c
+                JOIN oggetto o ON o.idoggetto = c.idOggetto
+                WHERE c.idchat = ?";
+        $stmt = $this->db->prepare($sql);
+        $stmt->bind_param("s", $chatId);
+        $stmt->execute();
+        $chat = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        return $chat;   // null se non esiste
+    }
+
+    public function saveMessage($chatId, $senderId, $text) {
+        $stmt = $this->db->prepare("INSERT INTO messaggio (chat, mittente, testo) VALUES (?, ?, ?)");
+        $chatId = (string)$chatId;
+        $senderId = (int)$senderId;
+        $stmt->bind_param("sis", $chatId, $senderId, $text);
+        $stmt->execute();
+        $id = $stmt->insert_id;
+        $stmt->close();
+        return $id;   // id of the new message
+    }
+
+    public function getMessages($chatId, $limit = 100) {
+        $sql = "SELECT m.idmessaggio AS id,
+                    m.mittente AS uid,
+                    u.username AS user,
+                    m.testo AS text,
+                    UNIX_TIMESTAMP(m.inviatoIl) * 1000 AS ts
+                FROM messaggio m
+                JOIN utente u ON u.idutente = m.mittente
+                WHERE m.chat = ?
+                ORDER BY m.idmessaggio DESC
+                LIMIT ?";
+        $stmt = $this->db->prepare($sql);
+        $chatId = (string)$chatId;
+        $limit = max(1, (int)$limit);
+        $stmt->bind_param("si", $chatId, $limit);
+        $stmt->execute();
+        $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+        return array_reverse($rows);   // oldest first, ready to display
+    }
+
+    public function getUserChats($userId) {
+        $sql = "SELECT c.idchat AS id, o.titolo AS title,
+                    IF(c.utente1 = ?, ub.username, us.username) AS other_user
+                FROM chat c
+                JOIN oggetto o ON o.idoggetto = c.idOggetto
+                JOIN utente us ON us.idutente = c.utente1
+                JOIN utente ub ON ub.idutente = c.utente2
+                WHERE c.utente1 = ? OR c.utente2 = ?
+                ORDER BY c.creataIl DESC";
+        $stmt = $this->db->prepare($sql);
+        $userId = (int)$userId;
+        $stmt->bind_param("iii", $userId, $userId, $userId);
+        $stmt->execute();
+        $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+        return $rows;
+    }
+
     public function getItem($itemId) {
         $sql = "SELECT " . self::ITEM_COLUMNS . ",
                     COALESCE(o.descrizione, '') AS description,
@@ -274,6 +362,17 @@ class DatabaseHelper{
         }
 
         return $item ?: null;
+    }
+
+    public function getSellerId($itemId) {
+        $stmt = $this->db->prepare("SELECT venditore FROM oggetto WHERE idoggetto = ? LIMIT 1");
+        $itemId = (int)$itemId;
+        $stmt->bind_param("i", $itemId);
+        $stmt->execute();
+        $row = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+
+        return $row ? (int)$row['venditore'] : null;   // null se l'oggetto non esiste
     }
 
     public function getItemImages($itemId) {

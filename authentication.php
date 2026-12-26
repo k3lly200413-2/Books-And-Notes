@@ -11,4 +11,9 @@ function requireLogin(){
     }
 }
 
+function generateChatId($vendorId, $buyerId, $itemId){
+    $raw = $vendorId.":".$buyerId.":".$itemId;
+    return hash("sha256", $raw);
+}
+
 ?>
