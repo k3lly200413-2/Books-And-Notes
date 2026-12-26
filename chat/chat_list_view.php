@@ -1,7 +1,7 @@
 <h2>Le mie chat</h2>
 <ul>
 <?php foreach ($chats as $c): ?>
-  <li><a href="chat.php?id=<?= (int)$c['id'] ?>">
+  <li><a href="chat.php?id=<?= $c['id'] ?>">
     <?= htmlspecialchars($c['title']) ?> – <?= htmlspecialchars($c['other_user']) ?>
   </a></li>
 <?php endforeach; ?>

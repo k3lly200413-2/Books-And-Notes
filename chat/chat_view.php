@@ -9,31 +9,30 @@
 
 <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
 <script>
+  const topic = <?= json_encode("chat/" . $chatId) ?>;
+  const history = <?= json_encode($messages, JSON_HEX_TAG | JSON_HEX_AMP) ?>;
+  const seen = new Set();
+
+  function show(msg) {
+    const id = String(msg.id);
+    if (seen.has(id)) return;
+    seen.add(id);
+    const li = document.createElement("li");
+    li.textContent = `${msg.user}: ${msg.text}`;
+    document.getElementById("messages").appendChild(li);
+  }
+
+  history.forEach(show);
+
+  const client = mqtt.connect("ws://127.0.0.1:9001");
+  client.on("connect", () => client.subscribe(topic));
+  client.on("message", (t, payload) => show(JSON.parse(payload.toString())));
+
   document.getElementById("chat-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const input = document.getElementById("text");
     const res = await fetch(e.target.action, { method: "POST", body: new FormData(e.target) });
-    if (res.ok) {
-      input.value = "";
-    } else {
-      alert("Message not sent");   // later: show the error in the page instead
-    }
+    if (res.ok) input.value = "";
+    else alert("Message not sent (" + res.status + ")");
   });
-  const user = <?= json_encode($username) ?>;
-  const topic = "chat/<?= $chatId ?>";
-  const client = mqtt.connect("ws://localhost:9001");
-
-  client.on("connect", () => client.subscribe(topic));
-  client.on("message", (t, payload) => {
-    const msg = JSON.parse(payload.toString());
-    const li = document.createElement("li");
-    li.textContent = `${msg.user}: ${msg.text}`;
-    document.getElementById("messages").appendChild(li);
-  });
-
-  // function send() {
-  //   const input = document.getElementById("text");
-  //   client.publish(topic, JSON.stringify({ user, text: input.value, ts: Date.now() }));
-  //   input.value = "";
-  // }
 </script>
