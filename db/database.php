@@ -282,6 +282,38 @@ class DatabaseHelper{
         return $chat;   // null se non esiste
     }
 
+    public function saveMessage($chatId, $senderId, $text) {
+        $stmt = $this->db->prepare("INSERT INTO messaggio (chat, mittente, testo) VALUES (?, ?, ?)");
+        $chatId = (string)$chatId;
+        $senderId = (int)$senderId;
+        $stmt->bind_param("sis", $chatId, $senderId, $text);
+        $stmt->execute();
+        $id = $stmt->insert_id;
+        $stmt->close();
+        return $id;   // id of the new message
+    }
+
+    public function getMessages($chatId, $limit = 100) {
+        $sql = "SELECT m.idmessaggio AS id,
+                    m.mittente AS uid,
+                    u.username AS user,
+                    m.testo AS text,
+                    UNIX_TIMESTAMP(m.inviatoIl) * 1000 AS ts
+                FROM messaggio m
+                JOIN utente u ON u.idutente = m.mittente
+                WHERE m.chat = ?
+                ORDER BY m.idmessaggio DESC
+                LIMIT ?";
+        $stmt = $this->db->prepare($sql);
+        $chatId = (string)$chatId;
+        $limit = max(1, (int)$limit);
+        $stmt->bind_param("si", $chatId, $limit);
+        $stmt->execute();
+        $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+        return array_reverse($rows);   // oldest first, ready to display
+    }
+
     public function getUserChats($userId) {
         $sql = "SELECT c.idchat AS id, o.titolo AS title,
                     IF(c.utente1 = ?, ub.username, us.username) AS other_user
