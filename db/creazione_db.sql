@@ -155,13 +155,13 @@ CREATE TABLE IF NOT EXISTS `dettaglio_ordine` (
 ) ENGINE = InnoDB;
 
 CREATE TABLE IF NOT EXISTS `chat` (
-  `idchat`   INT NOT NULL,
+  `idchat`   CHAR(64) NOT NULL,
   `utente1`  INT NOT NULL,
   `utente2`  INT NOT NULL,
   `idOggetto` INT NOT NULL,
   `creataIl` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`idchat`),
-  UNIQUE KEY `una_chat_per_coppia` (`utente1`, `utente2`),
+  UNIQUE KEY `una_chat_per_oggetto` (`utente1`, `utente2`, `idOggetto`),
   INDEX `fk_chat_utente2_idx` (`utente2`),
   CONSTRAINT `fk_chat_utente1`
     FOREIGN KEY (`utente1`) REFERENCES `utente` (`idutente`)

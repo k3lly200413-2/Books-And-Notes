@@ -246,15 +246,17 @@ class DatabaseHelper{
 
     public function addChat($sellerId, $buyerId, $itemId, $chatId){
 
-        $stmt = $this->db->prepare("INSERT IGNORE INTO chat (idchat, utente1, utente2, idOggetto) VALUES (?, ?, ?, ?)");
-        $stmt->bind_param("iiii", $chatId, $sellerId, $buyerId, $itemId);
+        $stmt = $this->db->prepare(
+    "INSERT INTO chat (idchat, utente1, utente2, idOggetto) VALUES (?, ?, ?, ?)
+     ON DUPLICATE KEY UPDATE idchat = idchat");
+        $stmt->bind_param("siii", $chatId, $sellerId, $buyerId, $itemId);
         $stmt->execute();
         $stmt->close();
     }
 
     public function chatExists($chatId){
         $stmt = $this->db->prepare("SELECT 1 FROM chat WHERE idchat = ? LIMIT 1");
-        $stmt->bind_param("i", $chatId);
+        $stmt->bind_param("s", $chatId);
         $stmt->execute();
         $result = $stmt->get_result();
         if ($result){
@@ -273,8 +275,7 @@ class DatabaseHelper{
                 JOIN oggetto o ON o.idoggetto = c.idOggetto
                 WHERE c.idchat = ?";
         $stmt = $this->db->prepare($sql);
-        $chatId = (int)$chatId;
-        $stmt->bind_param("i", $chatId);
+        $stmt->bind_param("s", $chatId);
         $stmt->execute();
         $chat = $stmt->get_result()->fetch_assoc();
         $stmt->close();

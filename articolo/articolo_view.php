@@ -55,7 +55,7 @@ $count = count($images);
                         Acquista
                     </button>
                 </form>
-                <?php if ($sellerId != $_SESSION['idutente']): ?>
+                <?php if (!isLoggedIn() || $sellerId != $_SESSION['idutente']): ?>
                     <form method="post" action="<?= BASE_URL ?>/open_chat.php">
                         <input type="hidden" name="itemId" value="<?= (int)$itemId ?>">
                         <button class="follow-button small mb-2 d-block" type="submit" aria-label="Ask For Info">
