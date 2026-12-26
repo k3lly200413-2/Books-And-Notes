@@ -10,8 +10,9 @@ if (!$chat || ($chat['seller_id'] != $userId && $chat['buyer_id'] != $userId)) {
     exit;
 }
 
-$chatId   = (int)$chat['idchat'];
+$chatId   = $chat['idchat'];
 $username = $dbh->getUser($userId)['username'];
+$messages = $dbh->getMessages($chatId);
 
 $custom_css = "chat";
 $contentView = ROOT . '/chat/chat_view.php';
