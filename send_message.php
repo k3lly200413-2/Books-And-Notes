@@ -4,10 +4,12 @@ require_once ROOT.'\mosquitto\vendor\autoload.php';
 requireLogin();
 
 use PhpMqtt\Client\MqttClient;
+use PhpMqtt\Client\ConnectionSettings;
 
 $userId = (int)$_SESSION['idutente'];
 $chatId = (string)($_POST['chatId'] ?? '');
 $text   = trim((string)($_POST['text'] ?? ''));
+
 
 // 1. valid chat id and membership
 if (!preg_match('/^[a-f0-9]{64}$/', $chatId)) {
@@ -39,13 +41,15 @@ $payload = json_encode([
 ], JSON_UNESCAPED_UNICODE);
 
 try {
+    $settings = (new ConnectionSettings())
+        ->setUsername('php')
+        ->setPassword(MQTT_PHP_PASSWORD);
     $mqtt = new MqttClient('127.0.0.1', 1883, 'php-sender-' . uniqid());
-    $mqtt->connect();
+    $mqtt->connect($settings);
     $mqtt->publish('chat/' . $chatId, $payload, 0);
     $mqtt->disconnect();
 } catch (Throwable $e) {
     error_log('MQTT publish failed: ' . $e->getMessage());
-    // the message is already saved, so it will show up on the next reload
 }
 
 http_response_code(200);

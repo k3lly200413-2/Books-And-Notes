@@ -24,7 +24,7 @@
 
   history.forEach(show);
 
-  const client = mqtt.connect("ws://127.0.0.1:9001");
+  const client = mqtt.connect("ws://127.0.0.1:9001", { username: "web", password: <?= json_encode(MQTT_WEB_PASSWORD) ?> });
   client.on("connect", () => client.subscribe(topic));
   client.on("message", (t, payload) => show(JSON.parse(payload.toString())));
 
