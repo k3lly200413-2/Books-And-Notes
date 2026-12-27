@@ -37,7 +37,7 @@
             <input type="password" class="form-control" id="password_confirm" name="password_confirm" autocomplete="new-password" minlength="8" required>
         </div>
         <button type="submit" class="btn btn-primary btn-block">Crea account</button>
-    </form>
+    </ftoporm>
 
     <p class="mt-3">
         Hai gia' un account?

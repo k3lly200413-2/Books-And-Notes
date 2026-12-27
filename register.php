@@ -4,12 +4,12 @@ require_once __DIR__ . '/bootstrap.php';
 $errors = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST'){
-    $username = trim($_POST['username'] ?? '');
-    $nome = trim($_POST['nome'] ?? '');
-    $cognome = trim($_POST['cognome'] ?? '');
-    $email = strtolower(trim($_POST['email'] ?? ''));
-    $password = $_POST['password'] ?? '';
-    $confirm = $_POST['password_confirm'] ?? '';
+    $username   = trim($_POST['username'] ?? '');
+    $nome       = trim($_POST['nome'] ?? '');
+    $cognome    = trim($_POST['cognome'] ?? '');
+    $email      = strtolower(trim($_POST['email'] ?? ''));
+    $password   = $_POST['password'] ?? '';
+    $confirm    = $_POST['password_confirm'] ?? '';
 
     
     if (!preg_match('/^[A-Za-z0-9_.-]{3,50}$/', $username)) {  //caratteri validi per l'username, compreso fra 3 e 50 caratteri
