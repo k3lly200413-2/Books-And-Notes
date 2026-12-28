@@ -14,6 +14,10 @@ $chatId   = $chat['idchat'];
 $username = $dbh->getUser($userId)['username'];
 $messages = $dbh->getMessages($chatId);
 
+if (!isset($_SESSION['pwd_mqtt'])) {
+    require 'setupMQTTUser.php';
+}
+
 $custom_css = "chat";
 $contentView = ROOT . '/chat/chat_view.php';
 $showNavbar = true;

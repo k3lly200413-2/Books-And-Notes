@@ -53,13 +53,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
             session_regenerate_id(true);
             $_SESSION['idutente'] = (int)$id;
             $_SESSION['username'] = $username;
-
+            require 'setupMQTTUser.php';
             header('Location: ' . BASE_URL . '/index.php');
             exit;
         }
         $errors[] = "Username o email già utilizzati";
     }
-
 
 }
 

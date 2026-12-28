@@ -1,6 +1,6 @@
 <h3><?= htmlspecialchars($chat['title']) ?></h3>
 <ul id="messages"></ul>
-
+<p><?= $_SESSION['pwd_mqtt'] ?></p>
 <form id="chat-form" method="post" action="<?= BASE_URL ?>/send_message.php">
   <input type="hidden" name="chatId" value="<?= htmlspecialchars($chatId) ?>">
   <input id="text" name="text" maxlength="2000" autocomplete="off" required>
@@ -24,7 +24,7 @@
 
   history.forEach(show);
 
-  const client = mqtt.connect("ws://127.0.0.1:9001", { username: "web", password: <?= json_encode(MQTT_WEB_PASSWORD) ?> });
+  const client = mqtt.connect("ws://127.0.0.1:9001", { username: <?= json_encode($_SESSION['id_mqtt']) ?>, password: <?= json_encode($_SESSION['pwd_mqtt']) ?> });
   client.on("connect", () => client.subscribe(topic));
   client.on("message", (t, payload) => show(JSON.parse(payload.toString())));
 

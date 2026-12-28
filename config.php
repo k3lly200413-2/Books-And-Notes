@@ -50,7 +50,6 @@ define('DB_PASSWORD', '');  //metti la tua password
 define('DB_NAME', 'books_and_notes');
 define('DB_PORT', 3306);
 define('MQTT_PHP_PASSWORD', 'phppassword');
-define('MQTT_WEB_PASSWORD', 'webpassword');
 define('MQTT_DYNSEC_USER', 'dynsec_php');
 define('MQTT_DYNSEC_PASSWORD', 'newadmin');
 
