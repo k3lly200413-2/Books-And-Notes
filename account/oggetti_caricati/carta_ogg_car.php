@@ -39,7 +39,7 @@ $usernameVendor = htmlspecialchars($order['usernameVendor']);
                     <div class="col main-order">
                         <div class="row">
                             <div class="col">
-                                <img src="<?= BASE_URL ?>\img\a2b17204-7a8b-4319-88c1-497ffad67192.webp" alt="SomeImage" style="max-width: 180px; max-height: 180px">
+                                <img src="<?= BASE_URL ?>/img/a2b17204-7a8b-4319-88c1-497ffad67192.webp" alt="SomeImage" style="max-width: 180px; max-height: 180px">
                             </div>
                             <div class="col pt-3 mt-3">
                                 <?= $title ?>
