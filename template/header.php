@@ -25,6 +25,17 @@
                 </form>
             </div>
             <!-- just images with links -->
+
+            <a href="chat_list.php">
+                <svg 
+                    width="44" 
+                    height="44" 
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <?php icon('chat', 'home') ?>
+                </svg>
+            </a>
+
             <a href="liked-page.php" class="computer" style="padding-right: 5px;padding-top: 3px;">
                 <svg
                     width="44" 
