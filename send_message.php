@@ -1,6 +1,6 @@
 <?php
 require_once 'bootstrap.php';
-require_once 'mosquitto\vendor\autoload.php';
+require_once ROOT.'/mosquitto/vendor/autoload.php';
 requireLogin();
 
 use PhpMqtt\Client\MqttClient;

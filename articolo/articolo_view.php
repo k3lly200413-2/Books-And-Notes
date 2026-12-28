@@ -17,7 +17,7 @@ $images = array_slice($images, 0, 5);   // al massimo 5
 $count = count($images);
 ?>
 <div class="container">
-    <p><a href="<?= BASE_URL ?>\index.php">Home</a> > Articolo</p>
+    <p><a href="<?= BASE_URL ?>/index.php">Home</a> > Articolo</p>
     <div class="row">
         <div class="col-lg-8 mb-3">
             <div class="gallery gallery--<?= $count ?>">
