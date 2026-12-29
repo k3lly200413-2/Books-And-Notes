@@ -1,8 +1,8 @@
 <div class="container">
-    <p><a href="<?= BASE_URL ?>\index.php">Home</a> > <a href="<?= BASE_URL ?>\account.php">Account</a> > Ordini e Acquisti</p>
+    <p><a href="<?= BASE_URL ?>/index.php">Home</a> > <a href="<?= BASE_URL ?>/account.php">Account</a> > Ordini e Acquisti</p>
     <div class="row">
         <div class="col">
-            <img src="<?= BASE_URL ?>\img\default-profile.webp" alt="user pfp">
+            <img src="<?= BASE_URL ?>/img/default-profile.webp" alt="user pfp">
         </div>
         <div class="col sub-nav">
             <!-- Ci sarà di sicuro un modo per usare quei folder tree al posto di farlo manualmente ma per ora va bene così -->
