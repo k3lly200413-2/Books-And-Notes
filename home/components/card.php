@@ -10,10 +10,10 @@ $id         = (int)$book['id'];
 
 <div class="card-wrapper">
     <div class="card-cover">
-        <form class="wish btn-primary" method="post" action="<?= BASE_URL ?>liked-action.php">
+        <form class="wish-form" method="post" action="<?= BASE_URL ?>/liked-action.php">
             <input type="hidden" name="return" value="<?= htmlspecialchars($_SERVER['REQUEST_URI']) ?>">
             <input type="hidden" name="oggetto" value="<?= $id ?>">
-            <button class="cart" type="submit" aria-label="Like">
+            <button class="wish-button btn-primary" type="submit" aria-label="aggiungi ai preferiti">
                 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000000" height="14" width="14" version="1.1" id="Capa_1" viewBox="0 0 471.701 471.701" xml:space="preserve">
                     <?php include __DIR__ . '/heart.php' ?>
                 </svg>
@@ -48,11 +48,11 @@ $id         = (int)$book['id'];
                     <p class="new-price"><b><?= $price ?></b></p>
                 <?php endif; ?>
                 <div>
-                    <form method="post" action="<?= BASE_URL ?>/cart-action.php">
+                    <form class="cart-form" method="post" action="<?= BASE_URL ?>/cart-action.php">
                         <input type="hidden" name="return" value="<?= htmlspecialchars($_SERVER['REQUEST_URI']) ?>">
                         <input type="hidden" name="action" value="add">
                         <input type="hidden" name="oggetto" value="<?= $id ?>">
-                        <button class="cart" type="submit" aria-label="Add to cart">
+                        <button class="cart-button" type="submit" aria-label="Add to cart">
                             <svg xmlns="http://www.w3.org/2000/svg" id="cart-button-empty"
                                                     viewBox="10 10 20 20" width="23" height="23" fill="none">
                                                 <path d="M17.0833 21.875C17.0833 23.475 18.3999 24.7917 19.9999 24.7917C21.5999 24.7917 22.9166 23.475 22.9166 21.875" stroke="var(--icon-1, #3B61EB)" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M17.3416 11.6665L14.325 14.6915" stroke="var(--icon-2, #3B61EB)" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
