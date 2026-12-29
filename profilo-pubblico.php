@@ -23,7 +23,7 @@ if ($profile) {
     $pageTitle = "Books & Notes - Profilo non trovato";
 }
 
-$custom_css  = 'account';     //?
+$custom_css  = ['card','profilo'];     
 $showNavbar  = true;
 $contentView = ROOT . '/account/profilo-pubblico-view.php';
 require ROOT . '/template/base.php';
