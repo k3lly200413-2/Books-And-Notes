@@ -23,10 +23,14 @@
         <div class="col-auto">
             <img src="<?= htmlspecialchars(imageUrl($profile['image']), ENT_QUOTES, 'UTF-8') ?>"
                  alt="Foto profilo di <?= $username ?>"
-                 class="profile-pic rounded-circle">
+                 class="profile-pic">
         </div>
         <div class="col">
             <h2><?= $username ?></h2>
+
+            <?php if (isLoggedIn() && !$isOwnProfile): ?>
+                <button type="button" class="follow-button" aria-label="Segui <?= $username ?>"> Follow </button>
+            <?php endif; ?>
 
             <?php if ((float)$profile['rating'] > 0): ?>
                 <p>Valutazione: <?= number_format((float)$profile['rating'], 1) ?> / 5 &#9733;</p>
@@ -50,8 +54,8 @@
     <?php endif; ?>
 
     <?php if (!empty($books)): ?>
-        <section class="home-section">
-            <h2>Libri</h2>
+        <section class="board">
+            <h2 class="board-title">Libri</h2>
             <div class="scroll">
                 <?php foreach ($books as $book): ?>
                     <?php require ROOT . '/home/components/card.php'; ?>
@@ -61,8 +65,8 @@
     <?php endif; ?>
 
     <?php if (!empty($notes)): ?>
-        <section class="home-section">
-            <h2>Appunti</h2>
+        <section class="board">
+            <h2 class="board-title">Appunti</h2>
             <div class="scroll">
                 <?php foreach ($notes as $book): ?>
                     <?php require ROOT . '/home/components/card.php'; ?>
