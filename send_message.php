@@ -28,6 +28,24 @@ if ($text === '' || mb_strlen($text) > 2000) {
     exit;
 }
 // 3. save first
+
+$client = OpenAI::client(OPENAI_API_KEY);
+$result = $client->moderations()->create([
+    'model' => 'omni-moderation-latest',
+    'input' => $text,
+]);
+$flagged = $result->results[0]->flagged;
+if ($flagged){
+    $text = "messaggio non inviato perché potenzialmente violento";
+}
+$payload = json_encode([
+    'id'   => $messageId,
+    'uid'  => $userId,
+    'user' => $username,
+    'text' => $text,
+    'ts'   => (int)(microtime(true) * 1000),
+], JSON_UNESCAPED_UNICODE);
+
 $messageId = $dbh->saveMessage($chatId, $userId, $text);
 $username  = $dbh->getUser($userId)['username'];
 
@@ -38,22 +56,6 @@ try {
     $settings = (new ConnectionSettings())
         ->setUsername('php')
         ->setPassword(MQTT_PHP_PASSWORD);
-        $client = OpenAI::client(OPENAI_API_KEY);
-    $result = $client->moderations()->create([
-        'model' => 'omni-moderation-latest',
-        'input' => $text,
-    ]);
-    $flagged = $result->results[0]->flagged;
-    if ($flagged){
-        $text = "messaggio non inviato perché potenzialmente violento";
-    }
-    $payload = json_encode([
-        'id'   => $messageId,
-        'uid'  => $userId,
-        'user' => $username,
-        'text' => $text,
-        'ts'   => (int)(microtime(true) * 1000),
-    ], JSON_UNESCAPED_UNICODE);
     $mqtt = new MqttClient('127.0.0.1', 1883, 'php-sender-' . uniqid());
     $mqtt->connect($settings);
     $mqtt->publish('chat/' . $chatId, $payload, 0);
