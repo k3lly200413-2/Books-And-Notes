@@ -26,7 +26,7 @@
             </div>
             <!-- just images with links -->
 
-            <a href="chat_list.php">
+            <a href="<?= BASE_URL ?>/chat/chat_list.php">
                 <svg 
                     width="44" 
                     height="44" 
@@ -36,7 +36,7 @@
                 </svg>
             </a>
 
-            <a href="liked-page.php" class="computer" style="padding-right: 5px;padding-top: 3px;">
+            <a href="<?= BASE_URL ?>/liked/liked-page.php" class="computer" style="padding-right: 5px;padding-top: 3px;">
                 <svg
                     width="44" 
                     height="44" 

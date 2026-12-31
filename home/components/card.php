@@ -10,7 +10,7 @@ $id         = (int)$book['id'];
 
 <div class="card-wrapper">
     <div class="card-cover">
-        <form class="wish-form" method="post" action="<?= BASE_URL ?>/liked-action.php">
+        <form class="wish-form" method="post" action="<?= BASE_URL ?>/liked/liked-action.php">
             <input type="hidden" name="return" value="<?= htmlspecialchars($_SERVER['REQUEST_URI']) ?>">
             <input type="hidden" name="oggetto" value="<?= $id ?>">
             <button class="wish-button btn-primary" type="submit" aria-label="aggiungi ai preferiti">

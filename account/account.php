@@ -4,7 +4,7 @@ requireLogin();
 
 $user = $dbh->getUser($_SESSION['idutente']);
 if (!$user){
-    header('Location: ' . BASE_URL . '/logout.php');
+    header('Location: ' . BASE_URL . '/login/logout.php');
     exit;
 }
 $profileImage = imageUrl($user['immagine']);
