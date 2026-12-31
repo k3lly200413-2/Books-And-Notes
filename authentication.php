@@ -6,7 +6,7 @@ function isLoggedIn(){
 
 function requireLogin(){
     if (!isLoggedIn()){
-        header('Location: ' . BASE_URL . '/login.php');
+        header('Location: ' . BASE_URL . '/login/login.php');
         exit;
     }
 }
