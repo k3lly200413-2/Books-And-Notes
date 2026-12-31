@@ -24,10 +24,50 @@
 
   history.forEach(show);
 
-  const client = mqtt.connect("wss://" + location.host + "/mqtt", { username: <?= json_encode($_SESSION['id_mqtt']) ?>, password: <?= json_encode($_SESSION['pwd_mqtt']) ?> });
+  const client = mqtt.connect("wss://" + location.host + "/mqtt", {
+    username: <?= json_encode($_SESSION['id_mqtt']) ?>,
+    password: <?= json_encode($_SESSION['pwd_mqtt']) ?>,
+    reconnectPeriod: 3000
+});
 
-  client.on("connect", () => client.subscribe(topic));
-  client.on("message", (t, payload) => show(JSON.parse(payload.toString())));
+client.on("connect", () => {
+    console.log("MQTT connected");
+
+    client.subscribe(topic, (err) => {
+        if (err) {
+            console.error("Subscription error:", err);
+        } else {
+            console.log("Subscribed to:", topic);
+        }
+    });
+});
+
+client.on("message", (receivedTopic, payload) => {
+    console.log("MQTT message received:", receivedTopic);
+    console.log("Payload:", payload.toString());
+
+    try {
+        show(JSON.parse(payload.toString()));
+    } catch (err) {
+        console.error("Invalid MQTT message:", err);
+    }
+});
+
+client.on("error", (err) => {
+    console.error("MQTT error:", err);
+});
+
+client.on("reconnect", () => {
+    console.log("MQTT reconnecting...");
+});
+
+client.on("offline", () => {
+    console.log("MQTT offline");
+});
+
+client.on("close", () => {
+    console.log("MQTT connection closed");
+});
 
   document.getElementById("chat-form").addEventListener("submit", async (e) => {
     e.preventDefault();
