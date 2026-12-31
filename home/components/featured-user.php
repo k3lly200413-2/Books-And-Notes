@@ -1,6 +1,6 @@
 <?php
 // $bestSeller is set by the loop in index.php
-$image          = htmlspecialchars(BASE_URL . '/' . $featured_user['image']);
+$image          = imageUrl($featured_user['image']);
 $rating         = number_format($featured_user['rating'], 1);
 $notes_category = htmlspecialchars($featured_user['category']);
 $username       = htmlspecialchars($featured_user['username']);
@@ -12,7 +12,7 @@ $username       = htmlspecialchars($featured_user['username']);
     <div class="featured-user">
         <div class="UserPFP">
             <a href="<?= BASE_URL ?>/account/profilo-pubblico.php?id=<?= (int)$featured_user['id'] ?>">
-            <img src="<?= $image ?>" alt="<?= $username ?>">
+            <img src="<?= htmlspecialchars($image, ENT_QUOTES, 'UTF-8') ?>" alt="<?= $username ?>">
             </a>
         </div>
         <div class="user-stats">
