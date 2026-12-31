@@ -30,7 +30,7 @@ $mqttChat       = "chat_$chatId";
 error_log("Buyer MQTT ID: " . $buyerMqttId);
 error_log("Seller MQTT ID: " . $sellerMqttId);
 error_log("Chat role: " . $mqttChat);
-die($mqttChat);
+// die($mqttChat);
 try {
     $r = dynsec([
     ['command' => 'createRole', 'rolename' => $mqttChat],
