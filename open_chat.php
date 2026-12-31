@@ -3,8 +3,6 @@ require_once 'bootstrap.php';
 require_once 'dyn_sec.php';
 requireLogin();
 
-die("It was opened");
-
 $userId   = (int)$_SESSION['idutente'];
 $itemId   = (int)($_POST['itemId'] ?? 0);
 $sellerId = $dbh->getSellerId($itemId);
