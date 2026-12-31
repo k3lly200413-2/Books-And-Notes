@@ -9,7 +9,7 @@
 
 <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
 <script>
-  const topic = <?= json_encode("chat/" . $chatId) ?>;
+  const topic = <?= json_encode("chat/chat_" . $chatId) ?>;
   const history = <?= json_encode($messages, JSON_HEX_TAG | JSON_HEX_AMP) ?>;
   const seen = new Set();
 
@@ -32,7 +32,8 @@
 
 client.on("connect", () => {
     console.log("MQTT connected");
-
+    console.log("MQTT username:", <?= json_encode($_SESSION['id_mqtt']) ?>);
+    console.log("Subscription topic:", topic);
     client.subscribe(topic, (err) => {
         if (err) {
             console.error("Subscription error:", err);
