@@ -29,16 +29,23 @@ if ($text === '' || mb_strlen($text) > 2000) {
 }
 // 3. save first
 
-// $client = OpenAI::client(OPENAI_API_KEY);
-// $result = $client->moderations()->create([
-//     'model' => 'omni-moderation-latest',
-//     'input' => $text,
-// ]);
-// $flagged = $result->results[0]->flagged;
-// if ($flagged){
-//     $text = "messaggio non inviato perché potenzialmente violento";
-// }
+try {
+    $client = OpenAI::client(OPENAI_API_KEY);
+    $result = $client->moderations()->create([
+        'model' => 'omni-moderation-latest',
+        'input' => $text,
+    ]);
+    if ($result->results[0]->flagged) {
+        http_response_code(422);   // blocked
+        exit;
+    }
+} catch (Throwable $e) {
+    error_log('Moderation failed: ' . $e->getMessage());
+    http_response_code(503);       // moderation unavailable
+    exit;
+}
 
+// 4. save, then announce
 $messageId = $dbh->saveMessage($chatId, $userId, $text);
 $username  = $dbh->getUser($userId)['username'];
 

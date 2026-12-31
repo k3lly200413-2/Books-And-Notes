@@ -75,6 +75,7 @@ client.on("close", () => {
     const input = document.getElementById("text");
     const res = await fetch(e.target.action, { method: "POST", body: new FormData(e.target) });
     if (res.ok) input.value = "";
+    else if (res.status === 422) alert("Message blocked: it breaks the chat rules.");
     else alert("Message not sent (" + res.status + ")");
   });
 </script>
