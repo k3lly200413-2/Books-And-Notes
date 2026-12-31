@@ -28,5 +28,5 @@ if (!$chat || $chat['seller_id'] != $sellerId || $chat['buyer_id'] != $userId) {
     exit;
 }
 
-header("Location: chat.php?id=$chatId");
+header("Location: chat/chat.php?id=$chatId");
 exit;
