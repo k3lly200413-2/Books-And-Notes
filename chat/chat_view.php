@@ -24,7 +24,7 @@
 
   history.forEach(show);
 
-  const client = mqtt.connect("ws://<?= $_SERVER['SERVER_NAME'] ?>:9001", { username: <?= json_encode($_SESSION['id_mqtt']) ?>, password: <?= json_encode($_SESSION['pwd_mqtt']) ?> });
+  const client = mqtt.connect("wss://" + location.host + "/mqtt", { username: <?= json_encode($_SESSION['id_mqtt']) ?>, password: <?= json_encode($_SESSION['pwd_mqtt']) ?> });
 
   client.on("connect", () => client.subscribe(topic));
   client.on("message", (t, payload) => show(JSON.parse(payload.toString())));
