@@ -29,6 +29,10 @@ $buyerMqttId    = "user_$userId";
 $sellerMqttId   = "user_$sellerId";
 $mqttChat       = "chat_$chatId";
 
+error_log("Buyer MQTT ID: " . $buyerMqttId);
+error_log("Seller MQTT ID: " . $sellerMqttId);
+error_log("Chat role: " . $mqttChat);
+
 try {
     dynsec([
     ['command' => 'createRole', 'rolename' => $mqttChat],
@@ -41,7 +45,7 @@ try {
     error_log('Mosquitto error: ' . $e->getMessage());
 }
 
-
+error_log("Dynsec response: " . json_encode($r));
 
 header("Location: chat.php?id=$chatId");
 exit;
