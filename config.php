@@ -52,7 +52,7 @@ define('DB_PORT', 3306);
 define('MQTT_PHP_PASSWORD', 'phppassword');
 define('MQTT_DYNSEC_USER', 'dynsec_php');
 define('MQTT_DYNSEC_PASSWORD', 'newadmin');
-define('OPENAI_API_KEY', 'niente_chiave_per_te');
+define('OPENAI_API_KEY', 'niente_chiave_per_te_2');
 
 // Helper per includere le icone
 function icon($name, $section) {
