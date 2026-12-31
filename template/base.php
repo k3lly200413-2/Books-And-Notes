@@ -1,7 +1,7 @@
 <?php
 
 $accountUrl = isLoggedIn()
-    ? BASE_URL . '/account.php'
+    ? BASE_URL . '/account/account.php'
     : BASE_URL . '/login.php';
 
 ?>
