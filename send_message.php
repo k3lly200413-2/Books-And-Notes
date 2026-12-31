@@ -38,6 +38,11 @@ $flagged = $result->results[0]->flagged;
 if ($flagged){
     $text = "messaggio non inviato perché potenzialmente violento";
 }
+
+$messageId = $dbh->saveMessage($chatId, $userId, $text);
+$username  = $dbh->getUser($userId)['username'];
+
+// 4. then announce it
 $payload = json_encode([
     'id'   => $messageId,
     'uid'  => $userId,
@@ -45,12 +50,6 @@ $payload = json_encode([
     'text' => $text,
     'ts'   => (int)(microtime(true) * 1000),
 ], JSON_UNESCAPED_UNICODE);
-
-$messageId = $dbh->saveMessage($chatId, $userId, $text);
-$username  = $dbh->getUser($userId)['username'];
-
-// 4. then announce it
-
 
 try {
     $settings = (new ConnectionSettings())
