@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
         session_regenerate_id(true);
         $_SESSION['idutente'] = (int)$user['idutente'];
         $_SESSION['username'] = $user['username'];
-        require ROOT.'setupMQTTUser.php';
+        require ROOT . '/setupMQTTUser.php';
         header('Location: ' . BASE_URL . '/account/account.php');
         exit;
     } else {
