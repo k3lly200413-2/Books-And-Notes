@@ -160,3 +160,4 @@ vendor
 vendor/
 vendor/*
 mosquitto/*
+config.php
