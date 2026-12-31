@@ -11,7 +11,7 @@ $username       = htmlspecialchars($featured_user['username']);
 <div class="user-wrapper">
     <div class="featured-user">
         <div class="UserPFP">
-            <a href="<?= BASE_URL ?>/profilo-pubblico.php?id=<?= (int)$featured_user['id'] ?>">
+            <a href="<?= BASE_URL ?>/account/profilo-pubblico.php?id=<?= (int)$featured_user['id'] ?>">
             <img src="<?= $image ?>" alt="<?= $username ?>">
             </a>
         </div>

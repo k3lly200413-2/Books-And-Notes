@@ -19,7 +19,7 @@ $id         = (int)$book['id'];
                 </svg>
             </button>
         </form>
-        <a href="<?= BASE_URL ?>/articolo.php?id=<?= $id ?>">
+        <a href="<?= BASE_URL ?>/articolo/articolo.php?id=<?= $id ?>">
             <img src="<?= $image ?>" alt="<?= $title ?>">
         </a>
     </div>
@@ -48,7 +48,7 @@ $id         = (int)$book['id'];
                     <p class="new-price"><b><?= $price ?></b></p>
                 <?php endif; ?>
                 <div>
-                    <form class="cart-form" method="post" action="<?= BASE_URL ?>/cart-action.php">
+                    <form class="cart-form" method="post" action="<?= BASE_URL ?>cart/cart-action.php">
                         <input type="hidden" name="return" value="<?= htmlspecialchars($_SERVER['REQUEST_URI']) ?>">
                         <input type="hidden" name="action" value="add">
                         <input type="hidden" name="oggetto" value="<?= $id ?>">
