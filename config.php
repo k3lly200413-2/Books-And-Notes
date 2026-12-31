@@ -45,8 +45,8 @@ function imageUrl($file, $default = 'default-profile.webp') {
 
 define('BASE_URL', rtrim($baseUrl, '/'));
 define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASSWORD', '');  //metti la tua password
+define('DB_USER', 'books');
+define('DB_PASSWORD', 'admin');  //metti la tua password
 define('DB_NAME', 'books_and_notes');
 define('DB_PORT', 3306);
 define('MQTT_PHP_PASSWORD', 'phppassword');
