@@ -40,6 +40,7 @@ try {
     ['command' => 'addClientRole', 'username' => $sellerMqttId, 'rolename' => $mqttChat],
  ]);
 } catch (Throwable $e) {
+    die("error");
     error_log('Mosquitto error: ' . $e->getMessage());
 }
 

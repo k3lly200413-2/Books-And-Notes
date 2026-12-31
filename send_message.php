@@ -57,7 +57,7 @@ try {
         ->setPassword(MQTT_PHP_PASSWORD);
     $mqtt = new MqttClient('127.0.0.1', 1883, 'php-sender-' . uniqid());
     $mqtt->connect($settings);
-    $mqtt->publish('chat/' . $chatId, $payload, 0);
+    $mqtt->publish('chat/chat_' . $chatId, $payload, 0);
     $mqtt->disconnect();
 } catch (Throwable $e) {
     error_log('MQTT publish failed: ' . $e->getMessage());
