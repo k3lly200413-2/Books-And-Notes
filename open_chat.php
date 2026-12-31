@@ -34,8 +34,8 @@ error_log("Chat role: " . $mqttChat);
 try {
     $r = dynsec([
     ['command' => 'createRole', 'rolename' => $mqttChat],
-    ['command' => 'addRoleACL', 'rolename' => $mqttChat, 'acltype' => 'publishClientReceive', 'topic' => "chat/$chatId", 'allow' => true],
-    ['command' => 'addRoleACL', 'rolename' => $mqttChat, 'acltype' => 'subscribeLiteral', 'topic' => "chat/$chatId", "allow" => true],
+    ['command' => 'addRoleACL', 'rolename' => $mqttChat, 'acltype' => 'publishClientReceive', 'topic' => "chat/$mqttChat", 'allow' => true],
+    ['command' => 'addRoleACL', 'rolename' => $mqttChat, 'acltype' => 'subscribeLiteral', 'topic' => "chat/$mqttChat", "allow" => true],
     ['command' => 'addClientRole', 'username' => $buyerMqttId, 'rolename' => $mqttChat],
     ['command' => 'addClientRole', 'username' => $sellerMqttId, 'rolename' => $mqttChat],
  ]);
