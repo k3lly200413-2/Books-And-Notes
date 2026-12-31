@@ -11,7 +11,7 @@
             <span><?= number_format($total, 2, ',', '.') ?> €</span>
         </div>
 
-        <form method="post" action="<?= BASE_URL ?>/checkout.php">
+        <form method="post" action="<?= BASE_URL ?>/cart/checkout.php">
             <div class="form-group">
                 <label for="indirizzo">Indirizzo di spedizione</label>
                 <input type="text" class="form-control" id="indirizzo" name="indirizzo"

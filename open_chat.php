@@ -22,6 +22,7 @@ if (!$chat || $chat['seller_id'] != $sellerId || $chat['buyer_id'] != $userId) {
     exit;
 }
 
+<<<<<<< HEAD
 $mqttUser       = 'user_' . $_SESSION['idutente'];
 $buyerMqttId    = "user_$userId";
 $sellerMqttId   = "user_$sellerId";
@@ -42,4 +43,7 @@ try {
 
 
 header("Location: chat.php?id=$chatId");
+=======
+header("Location: chat/chat.php?id=$chatId");
+>>>>>>> origin/main
 exit;

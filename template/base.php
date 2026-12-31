@@ -1,8 +1,8 @@
 <?php
 
 $accountUrl = isLoggedIn()
-    ? BASE_URL . '/account.php'
-    : BASE_URL . '/login.php';
+    ? BASE_URL . '/account/account.php'
+    : BASE_URL . '/login/login.php';
 
 ?>
 
@@ -21,7 +21,9 @@ $accountUrl = isLoggedIn()
     <!-- CSS personalizzato -->
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/template.css">
 
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/<?= $custom_css ?>.css">
+    <?php foreach ((array)($custom_css ?? []) as $css): ?>
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/<?= htmlspecialchars($css) ?>.css?v=<?= filemtime(ROOT . '/css/' . $css . '.css') ?>">
+    <?php endforeach; ?>
 
 </head>
 

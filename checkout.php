@@ -14,6 +14,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $indirizzo !== '') {
     }
 }
 
-header('Location: ' . BASE_URL . '/cart-section.php');
+header('Location: ' . BASE_URL . 'cart//cart-section.php');
 exit;
 ?>

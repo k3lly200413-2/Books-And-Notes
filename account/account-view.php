@@ -17,15 +17,15 @@
         <div class="col"><a href="#Notifiche">Notifiche</a></div>
     </div>
     <div class="row menu-item">
-        <div class="col"><a href="<?= BASE_URL ?>/ordini_e_acquisti.php">Ordini e Acquisti</a></div>
+        <div class="col"><a href="<?= BASE_URL ?>/account/ordini_e_acquisti/ordini_e_acquisti.php">Ordini e Acquisti</a></div>
     </div>
     <div class="row menu-item">
-        <div class="col"><a href="<?= BASE_URL ?>/oggetti_caricati.php">Oggetti caricati</a></div>
+        <div class="col"><a href="<?= BASE_URL ?>/account/oggetti_caricati/oggetti_caricati.php">Oggetti caricati</a></div>
     </div>
     <div class="row menu-item">
-        <div class="col"><a href="<?= BASE_URL ?>/dati-personali.php">Informazioni Personali</a></div>
+        <div class="col"><a href="<?= BASE_URL ?>/account/modifica_account/dati-personali.php">Informazioni Personali</a></div>
     </div>
     <div class="row menu-item logout">
-        <div class="col"><a href="<?= BASE_URL ?>/logout.php"> Esci / Logout</a></div>
+        <div class="col"><a href="<?= BASE_URL ?>/login/logout.php"> Esci / Logout</a></div>
     </div>
 </div>

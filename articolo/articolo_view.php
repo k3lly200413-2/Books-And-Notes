@@ -47,7 +47,7 @@ $count = count($images);
             </p>
             <p><?= nl2br(htmlspecialchars($item['description'])) ?></p>
             <?php if ($item['available']): ?>
-                <form method="post" action="<?= BASE_URL ?>/cart-action.php">
+                <form method="post" action="<?= BASE_URL ?>/cart/cart-action.php">
                     <input type="hidden" name="return" value="<?= htmlspecialchars($_SERVER['REQUEST_URI']) ?>">
                     <input type="hidden" name="action" value="add">
                     <input type="hidden" name="oggetto" value="<?= $itemId ?>">

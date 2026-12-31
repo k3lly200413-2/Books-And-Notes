@@ -1,6 +1,6 @@
 <div class="w-100">
     <div>
-        <p><a href="<?= BASE_URL ?>/index.php">Home</a> > <a href="<?= BASE_URL ?>/account.php">Account</a> > Dati Personali</p>
+        <p><a href="<?= BASE_URL ?>/index.php">Home</a> > <a href="<?= BASE_URL ?>/account/account.php">Account</a> > Dati Personali</p>
         <h2>Dati Personali</h2>
     </div>
 
