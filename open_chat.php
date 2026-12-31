@@ -32,7 +32,7 @@ error_log("Seller MQTT ID: " . $sellerMqttId);
 error_log("Chat role: " . $mqttChat);
 
 try {
-    dynsec([
+    $r = dynsec([
     ['command' => 'createRole', 'rolename' => $mqttChat],
     ['command' => 'addRoleACL', 'rolename' => $mqttChat, 'acltype' => 'publishClientReceive', 'topic' => "chat/$chatId", 'allow' => true],
     ['command' => 'addRoleACL', 'rolename' => $mqttChat, 'acltype' => 'subscribeLiteral', 'topic' => "chat/$chatId", "allow" => true],
