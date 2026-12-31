@@ -5,67 +5,29 @@ require_once 'mosquitto/vendor/autoload.php';
 use PhpMqtt\Client\MqttClient;
 use PhpMqtt\Client\ConnectionSettings;
 
-
 function dynsec(array $commands): array {
-    $mqtt = new MqttClient('127.0.0.1', 1883, 'dynsec-' . bin2hex(random_bytes(8)));
-
+    $mqtt = new MqttClient('127.0.0.1', 1883, 'dynsec-'.uniqid());
     $settings = (new ConnectionSettings())
         ->setUsername(MQTT_DYNSEC_USER)
         ->setPassword(MQTT_DYNSEC_PASSWORD);
-
-    $responses = null;
-    $correlationData = bin2hex(random_bytes(16));
-
+    
+    // var_dump(MQTT_DYNSEC_USER, strlen(MQTT_DYNSEC_PASSWORD)); exit;
     $mqtt->connect($settings);
 
-    $mqtt->subscribe(
-        '$CONTROL/dynamic-security/v1/response',
-        function ($topic, $message) use (&$responses, $mqtt, $correlationData) {
-            $data = json_decode($message, true);
-
-            if (
-                !is_array($data) ||
-                ($data['correlationData'] ?? null) !== $correlationData
-            ) {
-                return;
-            }
-
-            $responses = $data['responses'] ?? [];
-            $mqtt->interrupt();
-        },
-        1
-    );
-
+    $responses = [];
+    $mqtt->subscribe('$CONTROL/dynamic-security/v1/response', function ($topic, $message) use (&$responses, $mqtt) {
+        $responses = json_decode($message, true)['responses'] ?? [];
+        $mqtt->interrupt();
+    }, 1);
+    
+    // give up after 3 seconds
     $mqtt->registerLoopEventHandler(function ($client, $elapsed) {
-        if ($elapsed > 5) {
-            $client->interrupt();
-        }
+        if ($elapsed > 3) $client->interrupt();
     });
 
-    $mqtt->publish(
-        '$CONTROL/dynamic-security/v1',
-        json_encode([
-            'commands' => $commands,
-            'correlationData' => $correlationData
-        ], JSON_THROW_ON_ERROR),
-        1
-    );
-
+    $mqtt->publish('$CONTROL/dynamic-security/v1', json_encode(['commands' => $commands]), 1);
     $mqtt->loop(true);
     $mqtt->disconnect();
-
-    if ($responses === null) {
-        throw new RuntimeException('Dynsec response timeout');
-    }
-
-    foreach ($responses as $response) {
-        if (isset($response['error'])) {
-            throw new RuntimeException(
-                'Dynsec command failed: ' . $response['error']
-            );
-        }
-    }
-
     return $responses;
-}
 
+}
