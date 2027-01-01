@@ -5,7 +5,7 @@
     <div class="row">
       <div class="col-8 ">
         <img class="rounded object-fit-cover flex-shrink-0"
-          style="width: 160px; height: 220px;"
+          style="max-width: 160px; max-height: 160px;"
           src="<?= imageUrl($c['image'], 'default-item.webp') ?>"
           alt="<?= htmlspecialchars($c['title']) ?>">
       </div>
