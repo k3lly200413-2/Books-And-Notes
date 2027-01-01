@@ -1,11 +1,19 @@
-<h3><?= htmlspecialchars($chat['title']) ?></h3>
-<ul id="messages"></ul>
-<p><?= $_SESSION['pwd_mqtt'] ?></p>
-<form id="chat-form" method="post" action="<?= BASE_URL ?>/send_message.php">
-  <input type="hidden" name="chatId" value="<?= htmlspecialchars($chatId) ?>">
-  <input id="text" name="text" maxlength="2000" autocomplete="off" required>
-  <button type="submit">Send</button>
-</form>
+<div class="container py-3" style="max-width: 720px;">
+  <div class="card shadow-sm">
+    <div class="card-header fw-semibold"><?= htmlspecialchars($chat['title']) ?></div>
+
+    <div id="messages" class="card-body d-flex flex-column gap-2 overflow-auto" style="height: 60vh;"></div>
+
+    <div class="card-footer">
+      <div id="chat-error" class="alert alert-danger py-2 d-none" role="alert"></div>
+      <form id="chat-form" class="input-group" method="post" action="<?= BASE_URL ?>/send_message.php">
+        <input type="hidden" name="chatId" value="<?= htmlspecialchars($chatId) ?>">
+        <input id="text" name="text" class="form-control" maxlength="2000" autocomplete="off" placeholder="Scrivi un messaggio…" required>
+        <button class="btn btn-primary" type="submit">Invia</button>
+      </form>
+    </div>
+  </div>
+</div>
 
 <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
 <script>
