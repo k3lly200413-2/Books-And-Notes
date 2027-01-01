@@ -1,5 +1,7 @@
 <h2>Le mie chat</h2>
+<ul class="list-unstyled">
 <?php foreach ($chats as $c): ?>
+  <li>
     <a href="<?= BASE_URL ?>/chat.php?id=<?= urlencode($c['id']) ?>">
       <div class="row menu-item">
         <div class="col">
@@ -11,5 +13,7 @@
         </div>
       </div>
     </a>
+  </li>
 <?php endforeach; ?>
 <?php if (!$chats): ?><li>Nessuna chat</li><?php endif; ?>
+</ul>
