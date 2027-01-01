@@ -9,7 +9,7 @@
           src="<?= imageUrl($c['image'], 'default-item.webp') ?>"
           alt="<?= htmlspecialchars($c['title']) ?>">
       </div>
-      <div class="col">
+      <div class="col col-md-3">
         <h5 class="fw-semibold mb-2"><?= htmlspecialchars($c['title'] . ' – ' . $c['other_user']) ?></h5>
         <p class="mb-0 opacity-75 text-break"><?= htmlspecialchars(mb_strimwidth($c['last_message'] ?? '', 0, 80, '…')) ?></p>
       </div>
