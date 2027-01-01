@@ -3,13 +3,13 @@
 <?php foreach ($chats as $c): ?>
   <a href="<?= BASE_URL ?>/chat.php?id=<?= urlencode($c['id']) ?>">
     <div class="row">
-      <div class="col-sm-9">
+      <div class="col-8 ">
         <img class="rounded object-fit-cover flex-shrink-0"
           style="width: 160px; height: 220px;"
           src="<?= imageUrl($c['image'], 'default-item.webp') ?>"
           alt="<?= htmlspecialchars($c['title']) ?>">
       </div>
-      <div class="col-sm-9">
+      <div class="col-4">
         <h5 class="fw-semibold mb-2"><?= htmlspecialchars($c['title'] . ' – ' . $c['other_user']) ?></h5>
         <p class="mb-0 opacity-75 text-break"><?= htmlspecialchars(mb_strimwidth($c['last_message'] ?? '', 0, 80, '…')) ?></p>
       </div>
