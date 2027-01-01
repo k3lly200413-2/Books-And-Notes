@@ -245,10 +245,9 @@ class DatabaseHelper{
     }
 
     public function addChat($sellerId, $buyerId, $itemId, $chatId){
-
         $stmt = $this->db->prepare(
-    "INSERT INTO chat (idchat, utente1, utente2, idOggetto) VALUES (?, ?, ?, ?)
-     ON DUPLICATE KEY UPDATE idchat = idchat");
+            "INSERT INTO chat (idchat, utente1, utente2, idOggetto) VALUES (?, ?, ?, ?)
+            ON DUPLICATE KEY UPDATE idchat = idchat");
         $stmt->bind_param("siii", $chatId, $sellerId, $buyerId, $itemId);
         $stmt->execute();
         $stmt->close();
@@ -270,7 +269,7 @@ class DatabaseHelper{
     }
 
     public function getChat($chatId) {
-        $sql = "SELECT c.idchat, c.utente1 AS seller_id, c.utente2 AS buyer_id, o.titolo AS title
+        $sql = "SELECT c.idchat, c.utente1 AS seller_id, c.utente2 AS buyer_id, o.titolo AS title, c.idOggetto
                 FROM chat c
                 JOIN oggetto o ON o.idoggetto = c.idOggetto
                 WHERE c.idchat = ?";

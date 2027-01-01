@@ -156,8 +156,8 @@ vite.config.ts.timestamp-*
 .nx/workspace-data
 .nx/migrate-runs
 
-# vendor
-# vendor/
-# vendor/*
-# mosquitto/*
-# config.php
+vendor
+vendor/
+vendor/*
+mosquitto/*
+config.php
