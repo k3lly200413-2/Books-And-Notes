@@ -1,21 +1,19 @@
 <h2>Le mie chat</h2>
 <ul>
 <?php foreach ($chats as $c): ?>
-  <a href="/chat.php?id=<?= urlencode($c['id']) ?>">
-    <div class="row menu-item">
-      <div class="col">
-        <img src="<?= getImage($c['idOggetto']) ?>" alt="<?= $c['title'] ?>">
-      </div>
-      <div class="col">
-        <div class="row">
-          <p><?= htmlspecialchars($c['title'] - $c['seller_id']) ?></p>
+  <li>
+    <a href="<?= BASE_URL ?>/chat.php?id=<?= urlencode($c['id']) ?>">
+      <div class="row menu-item">
+        <div class="col">
+          <img src="<?= imageUrl($c['image']) ?>" alt="<?= htmlspecialchars($c['title']) ?>">
         </div>
-        <div class="row">
-          <p><?= getMessages($c['id'], 1)[0] ?></p>
+        <div class="col">
+          <div class="row"><p><?= htmlspecialchars($c['title'] . ' – ' . $c['other_user']) ?></p></div>
+          <div class="row"><p><?= htmlspecialchars($c['last_message'] ?? '') ?></p></div>
         </div>
       </div>
-    </div>
-  </a>
+    </a>
+  </li>
 <?php endforeach; ?>
 <?php if (!$chats): ?><li>Nessuna chat</li><?php endif; ?>
 </ul>
