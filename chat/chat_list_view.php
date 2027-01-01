@@ -2,15 +2,11 @@
 <ul class="list-unstyled">
 <?php foreach ($chats as $c): ?>
   <li>
-    <a href="<?= BASE_URL ?>/chat.php?id=<?= urlencode($c['id']) ?>">
-      <div class="row menu-item">
-        <div class="col">
-          <img src="<?= imageUrl($c['image'], 'default-item.webp') ?>" alt="<?= htmlspecialchars($c['title']) ?>">
-        </div>
-        <div class="col">
-          <div class="row"><p><?= htmlspecialchars($c['title'] . ' – ' . $c['other_user']) ?></p></div>
-          <div class="row"><p><?= htmlspecialchars(mb_strimwidth($c['last_message'] ?? '', 0, 60, '…')) ?></p></div>
-        </div>
+    <a class="chat-item" href="<?= BASE_URL ?>/chat.php?id=<?= urlencode($c['id']) ?>">
+      <img src="<?= imageUrl($c['image'], 'default-item.webp') ?>" alt="<?= htmlspecialchars($c['title']) ?>">
+      <div class="chat-text">
+        <p class="chat-title"><?= htmlspecialchars($c['title'] . ' – ' . $c['other_user']) ?></p>
+        <p class="chat-last"><?= htmlspecialchars(mb_strimwidth($c['last_message'] ?? '', 0, 60, '…')) ?></p>
       </div>
     </a>
   </li>
