@@ -4,7 +4,7 @@
     <a href="<?= BASE_URL ?>/chat.php?id=<?= urlencode($c['id']) ?>">
       <div class="row menu-item">
         <div class="col">
-          <img src="<?= imageUrl(getImage($c['idOggetto'])) ?>" alt="<?= htmlspecialchars($c['title']) ?>">
+          <img src="<?= imageUrl($c['image'], 'default-item.webp') ?>" alt="<?= htmlspecialchars($c['title']) ?>">
         </div>
         <div class="col">
           <div class="row"><p><?= htmlspecialchars($c['title'] . ' – ' . $c['other_user']) ?></p></div>
