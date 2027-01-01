@@ -314,8 +314,11 @@ class DatabaseHelper{
     }
 
     public function getUserChats($userId) {
-        $sql = "SELECT c.idchat AS id, o.titolo AS title,
-                    IF(c.utente1 = ?, ub.username, us.username) AS other_user
+        $sql = "SELECT c.idchat AS id, o.titolo AS title, o.immagine AS image,
+                    IF(c.utente1 = ?, ub.username, us.username) AS other_user,
+                    (SELECT m.testo FROM messaggio m
+                    WHERE m.chat = c.idchat
+                    ORDER BY m.idmessaggio DESC LIMIT 1) AS last_message
                 FROM chat c
                 JOIN oggetto o ON o.idoggetto = c.idOggetto
                 JOIN utente us ON us.idutente = c.utente1
