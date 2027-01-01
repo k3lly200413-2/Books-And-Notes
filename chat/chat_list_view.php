@@ -2,7 +2,7 @@
 <ul>
 <?php foreach ($chats as $c): ?>
     <a href="<?= BASE_URL ?>/chat.php?id=<?= urlencode($c['id']) ?>">
-      <div class="row menu-item">
+      <div class="row menu-item ">
         <div class="col">
           <img src="<?= imageUrl($c['image'], 'default-item.webp') ?>" alt="<?= htmlspecialchars($c['title']) ?>">
         </div>

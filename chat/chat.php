@@ -18,7 +18,7 @@ if (!isset($_SESSION['pwd_mqtt'])) {
     require 'setupMQTTUser.php';
 }
 
-$custom_css = "chat";
+$custom_css = "account";
 $contentView = ROOT . '/chat/chat_view.php';
 $showNavbar = true;
 require ROOT . '/template/base.php';
