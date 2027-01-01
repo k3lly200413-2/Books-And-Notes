@@ -3,7 +3,7 @@
 <?php foreach ($chats as $c): ?>
   <li>
     <a href="<?= BASE_URL ?>/chat.php?id=<?= urlencode($c['id']) ?>">
-      <div class="row">
+      <div class="row menu-item">
         <div class="col-md-auto">
           <img class="rounded object-fit-cover flex-shrink-0"
             style="max-width: 160px; max-height: 160px;"
