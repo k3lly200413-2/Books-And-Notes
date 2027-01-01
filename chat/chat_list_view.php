@@ -3,7 +3,7 @@
 <?php foreach ($chats as $c): ?>
   <a href="<?= BASE_URL ?>/chat.php?id=<?= urlencode($c['id']) ?>">
     <div class="row">
-      <div class="col-8 ">
+      <div class="col-md-auto">
         <img class="rounded object-fit-cover flex-shrink-0"
           style="max-width: 160px; max-height: 160px;"
           src="<?= imageUrl($c['image'], 'default-item.webp') ?>"
